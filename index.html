@@ -2076,7 +2076,7 @@
       if (!isSame) {
         const savedProg = state.booksProgress[bookId];
         const resumeSec = (savedProg && savedProg.chapterIndex === chIdx && savedProg.audioTime > 3) ? savedProg.audioTime : 0;
-        audioEl.src = trk.streamUrl || trk.cdnUrl;
+        audioEl.src = trk.cdnUrl || trk.streamUrl;
         audioEl.playbackRate = state.audioRate || 1.0;
         audioEl.currentTime = resumeSec;
         audioEl.dataset.targetResume = String(resumeSec);
