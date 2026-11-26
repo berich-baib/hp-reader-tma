@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="parchment">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Гарри Поттер • Библиотека Росмэн</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root, [data-theme="parchment"] {
+      --bg: #F4EFE4;
+      --bg-elev: #EBE3D3;
+      --bg-card: #FAF6EE;
+      --bg-glass: rgba(244, 239, 228, 0.90);
+      --text: #221B14;
+      --text-secondary: #5C4F40;
+      --text-muted: #877765;
+      --accent: #8B2318;
+      --accent-soft: rgba(139, 35, 24, 0.11);
+      --accent-text: #FFFFFF;
+      --gold: #B38422;
+      --border: rgba(56, 40, 20, 0.12);
+      --shadow: 0 8px 24px rgba(34, 27, 20, 0.08);
+      --reader-font: Georgia, "Iowan Old Style", "Charter", "Times New Roman", serif;
+      --reader-size: 18px;
+      --reader-lh: 1.68;
+      --reader-align: justify;
+    }
+    [data-theme="light"] {
+      --bg: #F7F7F5;
+      --bg-elev: #EEEEEC;
+      --bg-card: #FFFFFF;
+      --bg-glass: rgba(247, 247, 245, 0.90);
+      --text: #161618;
+      --text-secondary: #52525B;
+      --text-muted: #787882;
+      --accent: #7F1D1D;
+      --accent-soft: rgba(127, 29, 29, 0.09);
+      --accent-text: #FFFFFF;
+      --gold: #A16207;
+      --border: rgba(0, 0, 0, 0.09);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+    [data-theme="night"] {
+      --bg: #0F141F;
+      --bg-elev: #161D2C;
+      --bg-card: #192233;
+      --bg-glass: rgba(15, 20, 31, 0.90);
+      --text: #DCE3F2;
+      --text-secondary: #9AA6C2;
+      --text-muted: #6C7894;
+      --accent: #DFB55B;
+      --accent-soft: rgba(223, 181, 91, 0.14);
+      --accent-text: #121620;
+      --gold: #DFB55B;
+      --border: rgba(220, 227, 242, 0.11);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="oled"] {
+      --bg: #050507;
+      --bg-elev: #101014;
+      --bg-card: #131318;
+      --bg-glass: rgba(5, 5, 7, 0.92);
+      --text: #CECED6;
+      --text-secondary: #8A8A96;
+      --text-muted: #5E5E6A;
+      --accent: #D6A94E;
+      --accent-soft: rgba(214, 169, 78, 0.15);
+      --accent-text: #0A0A0C;
+      --gold: #D6A94E;
+      --border: rgba(255, 255, 255, 0.10);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-crest {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .brand-titles { min-width: 0; }
+    .brand-title {
+      font-family: Georgia, "Charter", serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 36px;
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* Container */
+    .library-view {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Continue Reading Banner */
+    .continue-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .continue-cover {
+      width: 58px;
+      height: 86px;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+      flex-shrink: 0;
+    }
+    .continue-info { flex: 1; min-width: 0; }
+    .continue-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .continue-book {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .continue-chapter {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 8px;
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 5px;
+      background: var(--bg-elev);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+    .progress-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Section Header */
+    .shelf-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 4px 2px 12px;
+    }
+    .shelf-title {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .shelf-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Books List */
+    .books-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .book-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .book-cover-wrap {
+      position: relative;
+      width: 82px;
+      height: 124px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      overflow: hidden;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.22);
+      background: var(--bg-elev);
+      cursor: pointer;
+    }
+    .book-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .book-roman-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(15, 15, 20, 0.78);
+      color: #F5D78E;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      backdrop-filter: blur(4px);
+    }
+    .book-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .book-top-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+      margin-bottom: 3px;
+    }
+    .book-title {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 5px;
+      cursor: pointer;
+    }
+    .book-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin: 0 0 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .book-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:active { transform: scale(0.96); }
+    .btn-secondary {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-secondary:active { transform: scale(0.96); }
+
+    /* Reader View */
+    .reader-view {
+      display: none;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    .reader-view.active { display: block; }
+    .library-view.hidden { display: none; }
+    .app-header.hidden { display: none; }
+
+    /* Top Reading Progress Bar */
+    .reading-progress-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 60;
+    }
+    .reading-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.1s linear;
+    }
+
+    /* Reader Sticky Topbar */
+    .reader-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.22s ease;
+    }
+    .reader-topbar.autohide {
+      transform: translateY(-105%);
+    }
+    .reader-nav-title {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      cursor: pointer;
+    }
+    .reader-book-name {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .reader-ch-name {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Reader Article */
+    .reader-container {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 24px 18px 36px;
+    }
+    .chapter-header {
+      text-align: center;
+      margin: 8px 0 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chapter-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .chapter-title {
+      font-family: Georgia, "Charter", serif;
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.28;
+      margin: 0 0 10px;
+    }
+    .chapter-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .reader-content {
+      font-family: var(--reader-font);
+      font-size: var(--reader-size);
+      line-height: var(--reader-lh);
+      text-align: var(--reader-align);
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      word-wrap: break-word;
+    }
+    .reader-content p {
+      margin: 0 0 0.7em 0;
+      text-indent: 1.35em;
+      border-radius: 6px;
+      transition: background-color 0.4s ease;
+    }
+    .reader-content p.first-para {
+      text-indent: 0;
+    }
+    .reader-content p.first-para::first-letter {
+      font-family: Georgia, serif;
+      font-size: 2.5em;
+      font-weight: 700;
+      float: left;
+      line-height: 0.85;
+      margin: 0.06em 0.12em 0 0;
+      color: var(--accent);
+    }
+    .reader-content p.highlight-flash {
+      background-color: var(--accent-soft);
+      padding: 4px 6px;
+      margin-left: -6px;
+      margin-right: -6px;
+    }
+    .scene-break {
+      text-align: center;
+      color: var(--gold);
+      letter-spacing: 6px;
+      margin: 1.4em 0;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    /* Chapter Footer Navigation */
+    .chapter-footer {
+      max-width: 660px;
+      margin: 16px auto 0;
+      padding: 20px 18px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chapter-nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .nav-card-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .nav-card-btn.next {
+      text-align: right;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .nav-card-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .nav-card-dir {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+    }
+    .nav-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Modals & Bottom Sheets */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(3px);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sheet {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 90;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(105%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 -10px 35px rgba(0,0,0,0.28);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .sheet.open {
+      transform: translateY(0);
+    }
+    .sheet-handle {
+      width: 38px; height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      margin: 10px auto 4px;
+      flex-shrink: 0;
+    }
+    .sheet-header {
+      padding: 8px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .sheet-title {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .sheet-close {
+      background: var(--bg-elev);
+      border: none;
+      color: var(--text-secondary);
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sheet-body {
+      padding: 14px 18px 28px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* TOC List inside Sheet */
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-item {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+    }
+    .toc-item.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .toc-item-left { min-width: 0; flex: 1; }
+    .toc-item-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .toc-item-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toc-item-badge {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Settings Controls */
+    .setting-group {
+      margin-bottom: 16px;
+    }
+    .setting-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .theme-chip {
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-chip.active {
+      border-color: var(--accent);
+    }
+    .theme-dot {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(128,128,128,0.3);
+    }
+    .segmented-row {
+      display: flex;
+      background: var(--bg-elev);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+    .seg-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--bg-card);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      color: var(--accent);
+    }
+    .size-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-elev);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+    .step-btn {
+      width: 42px; height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .size-val {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Search input */
+    .search-input-wrap {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-result-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .search-result-ch {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .search-result-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .search-result-text mark {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress-bar" id="readingProgressBar" style="display:none;">
+    <div class="reading-progress-fill" id="readingProgressFill"></div>
+  </div>
+
+  <!-- Library Header -->
+  <header class="app-header" id="appHeader">
+    <div class="brand-wrap">
+      <div class="brand-crest">HP</div>
+      <div class="brand-titles">
+        <h1 class="brand-title">Гарри Поттер</h1>
+        <div class="brand-sub">Все 7 книг • Перевод «Росмэн»</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="openBookmarksSheet()" title="Закладки">
+        <span>🔖</span>
+        <span id="bookmarksCountBadge">0</span>
+      </button>
+      <button class="icon-btn" onclick="openSettingsSheet()" title="Настройки чтения">
+        <span>Aa</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Library Surface -->
+  <main class="library-view" id="libraryView">
+    <div id="continueReadingSlot"></div>
+
+    <div class="shelf-header">
+      <h2 class="shelf-title">Книжная полка</h2>
+      <span class="shelf-meta">199 глав • 980 тыс. слов</span>
+    </div>
+
+    <div class="books-grid" id="booksGrid"></div>
+  </main>
+
+  <!-- Reader Surface -->
+  <section class="reader-view" id="readerView">
+    <div class="reader-topbar" id="readerTopbar">
+      <button class="icon-btn" onclick="closeReader()">← Полка</button>
+      <div class="reader-nav-title" onclick="openTocSheet()">
+        <div class="reader-book-name" id="readerBookName">Гарри Поттер</div>
+        <div class="reader-ch-name" id="readerChName">Глава 1 ▾</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openSearchSheet()" title="Поиск по книге">🔍</button>
+        <button class="icon-btn" id="bookmarkToggleBtn" onclick="toggleCurrentBookmark()" title="Закладка">🔖</button>
+        <button class="icon-btn" onclick="openSettingsSheet()" title="Шрифт и тема">Aa</button>
+        <button class="icon-btn" onclick="openTocSheet()" title="Оглавление">☰</button>
+      </div>
+    </div>
+
+    <article class="reader-container" id="readerContainer">
+      <header class="chapter-header">
+        <div class="chapter-eyebrow" id="chapterEyebrow">Книга I • Глава 1</div>
+        <h1 class="chapter-title" id="chapterTitle">Загрузка…</h1>
+        <div class="chapter-meta" id="chapterMeta"></div>
+      </header>
+      <div class="reader-content" id="readerContent"></div>
+    </article>
+
+    <footer class="chapter-footer">
+      <div class="chapter-nav-grid">
+        <button class="nav-card-btn prev" id="prevChapterBtn" onclick="stepChapter(-1)">
+          <span class="nav-card-dir">← Предыдущая</span>
+          <span class="nav-card-title" id="prevChapterLabel">—</span>
+        </button>
+        <button class="nav-card-btn next" id="nextChapterBtn" onclick="stepChapter(1)">
+          <span class="nav-card-dir">Следующая →</span>
+          <span class="nav-card-title" id="nextChapterLabel">—</span>
+        </button>
+      </div>
+      <button class="btn-secondary" style="justify-content:center; padding:11px;" onclick="openTocSheet()">
+        ☰ Открыть список всех глав
+      </button>
+    </footer>
+  </section>
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="sheetBackdrop" onclick="closeAllSheets()"></div>
+
+  <!-- TOC Sheet -->
+  <div class="sheet" id="tocSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3 class="sheet-title" id="tocSheetTitle">Оглавление</h3>
+      <button class="sheet-close" onclick="closeAllSheets()">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="toc-list" id="tocList"></div>
+    </div>
+  </div>
+
+  <!-- Settings Sheet -->
+  <div class="sheet" id="settingsSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3 class="sheet-title">Настройки чтения</h3>
+      <button class="sheet-close" onclick="closeAllSheets()">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="setting-group">
+        <span class="setting-label">Тема оформления</span>
+        <div class="theme-grid">
+          <div class="theme-chip" data-theme-choice="parchment" onclick="setTheme('parchment')" style="background:#F4EFE4; color:#221B14;">
+            <span class="theme-dot" style="background:#8B2318;"></span>
+            <span>Пергамент</span>
+          </div>
+          <div class="theme-chip" data-theme-choice="light" onclick="setTheme('light')" style="background:#FFFFFF; color:#161618;">
+            <span class="theme-dot" style="background:#7F1D1D;"></span>
+            <span>Дневная</span>
+          </div>
+          <div class="theme-chip" data-theme-choice="night" onclick="setTheme('night')" style="background:#161D2C; color:#DCE3F2;">
+            <span class="theme-dot" style="background:#DFB55B;"></span>
+            <span>Ночь</span>
+          </div>
+          <div class="theme-chip" data-theme-choice="oled" onclick="setTheme('oled')" style="background:#050507; color:#CECED6;">
+            <span class="theme-dot" style="background:#D6A94E;"></span>
+            <span>OLED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Шрифт текста</span>
+        <div class="segmented-row">
+          <button class="seg-btn" id="fontSerifBtn" onclick="setFontFamily('serif')" style="font-family:Georgia,serif;">Книжный (Georgia)</button>
+          <button class="seg-btn" id="fontSansBtn" onclick="setFontFamily('sans')">Без засечек (SF/Inter)</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Размер шрифта</span>
+        <div class="size-stepper">
+          <button class="step-btn" onclick="changeFontSize(-1)">A−</button>
+          <span class="size-val" id="fontSizeLabel">18 px</span>
+          <button class="step-btn" onclick="changeFontSize(1)">A+</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Межстрочный интервал</span>
+        <div class="segmented-row">
+          <button class="seg-btn" data-lh="1.48" onclick="setLineHeight(1.48)">Плотный</button>
+          <button class="seg-btn" data-lh="1.68" onclick="setLineHeight(1.68)">Стандарт</button>
+          <button class="seg-btn" data-lh="1.88" onclick="setLineHeight(1.88)">Просторный</button>
+        </div>
+      </div>
+
+      <div class="setting-group" style="margin-bottom:0;">
+        <span class="setting-label">Выравнивание</span>
+        <div class="segmented-row">
+          <button class="seg-btn" data-align="justify" onclick="setTextAlign('justify')">По ширине</button>
+          <button class="seg-btn" data-align="left" onclick="setTextAlign('left')">По левому краю</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Sheet -->
+  <div class="sheet" id="searchSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3 class="sheet-title" id="searchSheetTitle">Поиск по книге</h3>
+      <button class="sheet-close" onclick="closeAllSheets()">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="search-input-wrap">
+        <input type="search" class="search-input" id="bookSearchInput" placeholder="Введите фразу, имя или заклинание…" oninput="runBookSearch(this.value)" />
+      </div>
+      <div id="searchResultsList"></div>
+    </div>
+  </div>
+
+  <!-- Bookmarks Sheet -->
+  <div class="sheet" id="bookmarksSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3 class="sheet-title">Мои закладки</h3>
+      <button class="sheet-close" onclick="closeAllSheets()">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div id="bookmarksList"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    const CATALOG = [
+  {
+    "id": 1,
+    "title": "Гарри Поттер и философский камень",
+    "shortTitle": "философский камень",
+    "year": "1997",
+    "description": "Первая книга серии. Гарри узнаёт, что он волшебник, и отправляется в школу чародейства и волшебства Хогвартс.",
+    "translator": "Росмэн",
+    "cover": "covers/cover_1.jpg",
+    "chapterCount": 17,
+    "wordCount": 86295,
+    "chapterTitles": [
+      "Глава 1 — МАЛЬЧИК, КОТОРЫЙ ВЫЖИЛ",
+      "Глава 2 — ИСЧЕЗНУВШЕЕ СТЕКЛО",
+      "Глава 3 — ПИСЬМА НЕВЕСТЬ ОТ КОГО",
+      "Глава 4 — ХРАНИТЕЛЬ КЛЮЧЕЙ",
+      "Глава 5 — КОСОЙ ПЕРЕУЛОК",
+      "Глава 6 — ПУТЕШЕСТВИЕ С ПЛАТФОРМЫ НОМЕР ДЕВЯТЬ И ТРИ ЧЕТВЕРТИ",
+      "Глава 7 — РАСПРЕДЕЛЯЮЩАЯ ШЛЯПА",
+      "Глава 8 — СПЕЦИАЛИСТ ПО ВОЛШЕБНОМУ ЗЕЛЬЕВАРЕНИЮ",
+      "Глава 9 — ПОЛУНОЧНАЯ ДУЭЛЬ",
+      "Глава 10 — ХЭЛЛОУИН",
+      "Глава 11 — КВИДДИЧ",
+      "Глава 12 — ЗЕРКАЛО ЕИНАЛЕЖ",
+      "Глава 13 — НИКОЛАС ФЛАМЕЛЬ",
+      "Глава 14 — ДРАКОН ПО ИМЕНИ НОРБЕРТ",
+      "Глава 15 — ЗАПРЕТНЫЙ ЛЕС",
+      "Глава 16 — ПРЫЖОК В ЛЮК",
+      "Глава 17 — ЧЕЛОВЕК С ДВУМЯ ЛИЦАМИ"
+    ],
+    "roman": "I"
+  },
+  {
+    "id": 2,
+    "title": "Гарри Поттер и Тайная комната",
+    "shortTitle": "Тайная комната",
+    "year": "1998",
+    "description": "Второй год в Хогвартсе. В замке открыта Тайная комната, а ученикам угрожает древнее чудовище.",
+    "translator": "Росмэн",
+    "cover": "covers/cover_2.jpg",
+    "chapterCount": 18,
+    "wordCount": 75941,
+    "chapterTitles": [
+      "Глава 1 — ДЕНЬ РОЖДЕНИЯ — ХУЖЕ НЕКУДА",
+      "Глава 2 — ДОББИ ПРЕДУПРЕЖДАЕТ ОБ ОПАСНОСТИ",
+      "Глава 3 — «НОРА»",
+      "Глава 4 — «ФЛОРИШ И БЛОТТС»",
+      "Глава 5 — ГРЕМУЧАЯ ИВА",
+      "Глава 6 — ЗЛАТОПУСТ ЛОКОНС",
+      "Глава 7 — ГРЯЗНОКРОВКИ И ГОЛОСА",
+      "Глава 8 — ЮБИЛЕЙ СМЕРТИ",
+      "Глава 9 — СЛОВА НА СТЕНЕ",
+      "Глава 10 — БЕШЕНЫЙ МЯЧ",
+      "Глава 11 — ДУЭЛЬНЫЙ КЛУБ",
+      "Глава 12 — ОБОРОТНОЕ ЗЕЛЬЕ",
+      "Глава 13 — ВОЛШЕБНЫЙ ДНЕВНИК",
+      "Глава 14 — КОРНЕЛИУС ФАДЖ",
+      "Глава 15 — АРАГОГ",
+      "Глава 16 — ТАЙНАЯ КОМНАТА",
+      "Глава 17 — НАСЛЕДНИК СЛИЗЕРИНА",
+      "Глава 18 — ДОББИ ВОЗНАГРАЖДЕН"
+    ],
+    "roman": "II"
+  },
+  {
+    "id": 3,
+    "title": "Гарри Поттер и узник Азкабана",
+    "shortTitle": "узник Азкабана",
+    "year": "1999",
+    "description": "Из крепости Азкабан сбежал опасный узник Сириус Блэк, а вокруг Хогвартса дежурят дементоры.",
+    "translator": "Росмэн",
+    "cover": "covers/cover_3.jpg",
+    "chapterCount": 22,
+    "wordCount": 91539,
+    "chapterTitles": [
+      "Глава 1 — СОВИНАЯ ПОЧТА",
+      "Глава 2 — БОЛЬШАЯ ОШИБКА ТЕТУШКИ МАРДЖ",
+      "Глава 3 — АВТОБУС «НОЧНОЙ РЫЦАРЬ»",
+      "Глава 4 — ДЫРЯВЫЙ КОТЕЛ",
+      "Глава 5 — ДЕМЕНТОР",
+      "Глава 6 — КОГТИ И ЧАИНКИ",
+      "Глава 7 — БОГГАРТ В ШКАФУ",
+      "Глава 8 — ПОБЕГ ПОЛНОЙ ДАМЫ",
+      "Глава 9 — ЗЛОВЕЩЕЕ ПОРАЖЕНИЕ",
+      "Глава 10 — КАРТА МАРОДЕРОВ",
+      "Глава 11 — «МОЛНИЯ»",
+      "Глава 12 — ПАТРОНУС",
+      "Глава 13 — ГРИФФИНДОР ПРОТИВ КОГТЕВРАНА",
+      "Глава 14 — МЕСТЬ СНЕГГА",
+      "Глава 15 — ФИНАЛЬНЫЙ МАТЧ",
+      "Глава 16 — ПРОРОЧЕСТВО ПРОФЕССОРА ТРЕЛОНИ",
+      "Глава 17 — КРЫСА, КОТ И ПЕС",
+      "Глава 18 — ЛУНАТИК, БРОДЯГА, СОХАТЫЙ И ХВОСТ",
+      "Глава 19 — СЛУГА ЛОРДА ВОЛАН-ДЕ-МОРТА",
+      "Глава 20 — ПОЦЕЛУЙ ДЕМЕНТОРА",
+      "Глава 21 — СЕКРЕТ ГЕРМИОНЫ",
+      "Глава 22 — СНОВА СОВИНАЯ ПОЧТА"
+    ],
+    "roman": "III"
+  },
+  {
+    "id": 4,
+    "title": "Гарри Поттер и Кубок огня",
+    "shortTitle": "Кубок огня",
+    "year": "2000",
+    "description": "В Хогвартсе проходит легендарный Турнир Трёх Волшебников, и Кубок огня неожиданно выбирает четвёртого чемпиона.",
+    "translator": "Росмэн",
+    "cover": "covers/cover_4.jpg",
+    "chapterCount": 37,
+    "wordCount": 160249,
+    "chapterTitles": [
+      "Глава 1 — ДОМ РЕДДЛОВ",
+      "Глава 2 — ШРАМ",
+      "Глава 3 — ПРИГЛАШЕНИЕ",
+      "Глава 4 — ВОЗВРАЩЕНИЕ В «НОРУ»",
+      "Глава 5 — «УЖАСТИКИ УМНИКОВ УИЗЛИ»",
+      "Глава 6 — ПОРТАЛ",
+      "Глава 7 — БЭГМЕН И КРАУЧ",
+      "Глава 8 — ЧЕМПИОНАТ МИРА ПО КВИДДИЧУ",
+      "Глава 9 — ЧЕРНАЯ МЕТКА",
+      "Глава 10 — СКАНДАЛ В МИНИСТЕРСТВЕ",
+      "Глава 11 — «ХОГВАРТС-ЭКСПРЕСС»",
+      "Глава 12 — ТУРНИР ТРЕХ ВОЛШЕБНИКОВ",
+      "Глава 13 — ГРОЗНЫЙ ГЛАЗ ГРЮМ",
+      "Глава 14 — НЕПРОСТИТЕЛЬНЫЕ ЗАКЛЯТИЯ",
+      "Глава 15 — ШАРМБАТОН И ДУРМСТРАНГ",
+      "Глава 16 — КУБОК ОГНЯ",
+      "Глава 17 — ЧЕТЫРЕ ЧЕМПИОНА",
+      "Глава 18 — ПРОВЕРКА ВОЛШЕБНЫХ ПАЛОЧЕК",
+      "Глава 19 — ВЕНГЕРСКАЯ ХВОСТОРОГА",
+      "Глава 20 — ПЕРВОЕ ЗАДАНИЕ",
+      "Глава 21 — ФРОНТ ОСВОБОЖДЕНИЯ РАБСКОГО ТРУДА",
+      "Глава 22 — НЕОЖИДАННАЯ ЗАДАЧА",
+      "Глава 23 — СВЯТОЧНЫЙ БАЛ",
+      "Глава 24 — СЕНСАЦИЯ РИТЫ СКИТЕР",
+      "Глава 25 — ЗОЛОТОЕ ЯЙЦО И ВОЛШЕБНЫЙ ГЛАЗ",
+      "Глава 26 — ВТОРОЕ ЗАДАНИЕ",
+      "Глава 27 — ВОЗВРАЩЕНИЕ БРОДЯГИ",
+      "Глава 28 — МИСТЕР КРАУЧ СХОДИТ С УМА",
+      "Глава 29 — ВЕЩИЙ СОН",
+      "Глава 30 — ОМУТ ПАМЯТИ",
+      "Глава 31 — ТРЕТЬЕ ЗАДАНИЕ",
+      "Глава 32 — КОСТЬ, ПЛОТЬ И КРОВЬ",
+      "Глава 33 — ПОЖИРАТЕЛИ СМЕРТИ",
+      "Глава 34 — «ПРИОРИ ИНКАНТАТЕМ»",
+      "Глава 35 — СЫВОРОТКА ПРАВДЫ",
+      "Глава 36 — ПУТИ РАСХОДЯТСЯ",
+      "Глава 37 — НАЧАЛО"
+    ],
+    "roman": "IV"
+  },
+  {
+    "id": 5,
+    "title": "Гарри Поттер и Орден Феникса",
+    "shortTitle": "Орден Феникса",
+    "year": "2003",
+    "description": "Министерство магии отрицает возвращение Тёмного Лорда и назначает в Хогвартс генерального инспектора Долорес Амбридж.",
+    "translator": "Росмэн",
+    "cover": "covers/cover_5.jpg",
+    "chapterCount": 38,
+    "wordCount": 225749,
+    "chapterTitles": [
+      "Глава 1 — ДАДЛИ ДОСТАЛОСЬ",
+      "Глава 2 — СОВЫ, СОВЫ…",
+      "Глава 3 — ЗАЩИТНЫЙ ОТРЯД",
+      "Глава 4 — ПЛОЩАДЬ ГРИММО, 12",
+      "Глава 5 — ОРДЕН ФЕНИКСА",
+      "Глава 6 — БЛАГОРОДНЕЙШЕЕ И ДРЕВНЕЙШЕЕ СЕМЕЙСТВО БЛЭКОВ",
+      "Глава 7 — МИНИСТЕРСТВО МАГИИ",
+      "Глава 8 — СЛУШАНИЕ",
+      "Глава 9 — СТРАХИ МИССИС УИЗЛИ",
+      "Глава 10 — ПОЛУМНА ЛАВГУД",
+      "Глава 11 — НОВАЯ ПЕСНЯ РАСПРЕДЕЛЯЮЩЕЙ ШЛЯПЫ",
+      "Глава 12 — ПРОФЕССОР АМБРИДЖ",
+      "Глава 13 — ВЕЧЕРА У ДОЛОРЕС",
+      "Глава 14 — ПЕРСИ И БРОДЯГА",
+      "Глава 15 — ГЕНЕРАЛЬНЫЙ ИНСПЕКТОР ХОГВАРТСА",
+      "Глаав 16 — В «КАБАНЬЕЙ ГОЛОВЕ»",
+      "Глава 17 — ДЕКРЕТ ОБ ОБРАЗОВАНИИ №24",
+      "Глава 18 — ОТРЯД ДАМБЛДОРА",
+      "Глава 19 — ЛЕВ И ЗМЕЯ",
+      "Глава 20 — РАССКАЗ ХАГРИДА",
+      "Глава 21 — ГЛАЗАМИ ЗМЕИ",
+      "Глава 22 — БОЛЬНИЦА СВЯТОГО МУНГО",
+      "Глава 23 — РОЖДЕСТВО В ИЗОЛЯТОРЕ",
+      "Глава 24 — ОККЛЮМЕНЦИЯ",
+      "Глава 25 — ЖУК НА НИТОЧКЕ",
+      "Глава 26 — НОВЫЕ НЕОЖИДАННОСТИ",
+      "Глава 27 — КЕНТАВР И ЯБЕДА",
+      "Глава 28 — САМОЕ ПЛОХОЕ ВОСПОМИНАНИЕ СНЕГГА",
+      "Глава 29 — ВЫБОР ПРОФЕССИИ",
+      "Глава 30 — ГРОХХ",
+      "Глава 31 — СОВ",
+      "Глава 32 — ИЗ ОГНЯ ДА В ПОЛЫМЯ",
+      "Глава 33 — ПОТАСОВКА И ПОБЕГ",
+      "Глава 34 — ОТДЕЛ ТАЙН",
+      "Глава 35 — ПО ТУ СТОРОНУ ЗАНАВЕСА",
+      "Глава 36 — ЕДИНСТВЕННЫЙ, КОГО ОН ВСЕГДА БОЯЛСЯ",
+      "Глава 37 — УТРАЧЕННОЕ ПРОРОЧЕСТВО",
+      "Глава 38 — ВТОРАЯ ВОЙНА НАЧИНАЕТСЯ"
+    ],
+    "roman": "V"
+  },
+  {
+    "id": 6,
+    "title": "Гарри Поттер и Принц-полукровка",
+    "shortTitle": "Принц-полукровка",
+    "year": "2005",
+    "description": "Дамблдор открывает Гарри тайны прошлого Волан-де-Морта, а в руки Гарри попадает загадочный учебник Принца-полукровки.",
+    "translator": "Росмэн",
+    "cover": "covers/cover_6.jpg",
+    "chapterCount": 30,
+    "wordCount": 157751,
+    "chapterTitles": [
+      "Глава 1 — ДРУГОЙ МИНИСТР",
+      "Глава 2 — ПАУЧИЙ ТУПИК",
+      "Глава 3 — БУДЕТ — НЕ БУДЕТ",
+      "Глава 4 — ГОРАЦИЙ СЛИЗНОРТ",
+      "Глава 5 — СЛИШКОМ МНОГО ФЛЕГМЫ",
+      "Глава 6 — ЗИГЗАГ МАЛФОЯ",
+      "Глава 7 — КЛУБ СЛИЗНЕЙ",
+      "Глава 8 — СНЕГГ ТОРЖЕСТВУЕТ",
+      "Глава 9 — ПРИНЦ-ПОЛУКРОВКА",
+      "Глава 10 — СЕМЕЙСТВО МРАКСОВ",
+      "Глава 11 — ГЕРМИОНА ПРИХОДИТ НА ПОМОЩЬ",
+      "Глава 12 — СЕРЕБРО И ОПАЛЫ",
+      "Глава 13 — НЕИЗВЕСТНЫЙ РЕДДЛ",
+      "Глава 14 — «ФЕЛИКС ФЕЛИЦИС»",
+      "Глава 15 — НЕПРЕЛОЖНЫЙ ОБЕТ",
+      "Глава 16 — ОЧЕНЬ ХОЛОДНОЕ РОЖДЕСТВО",
+      "Глава 17 — ПРОВАЛЫ В ПАМЯТИ",
+      "Глава 18 — СЮРПРИЗЫ НА ДЕНЬ РОЖДЕНИЯ",
+      "Глава 19 — ЭЛЬФИЙСКАЯ АГЕНТУРА",
+      "Глава 20 — ХОДАТАЙСТВО ЛОРДА ВОЛАН-ДЕ-МОРТА",
+      "Глава 21 — НЕПОСТИЖИМАЯ КОМНАТА",
+      "Глава 22 — ПОСЛЕ ПОХОРОН",
+      "Глава 23 — КРЕСТРАЖИ",
+      "Глава 24 — СЕКТУМСЕМПРА",
+      "Глава 25 — ПОДСЛУШАННАЯ ПРОРИЦАТЕЛЬНИЦА",
+      "Глава 26 — ПЕЩЕРА",
+      "Глава 27 — БАШНЯ МОЛНИЙ",
+      "Глава 28 — БЕГСТВО ПРИНЦА-ПОЛУКРОВКИ",
+      "Глава 29 — ПЛАЧ ФЕНИКСА",
+      "Глава 30 — БЕЛАЯ ГРОБНИЦА"
+    ],
+    "roman": "VI"
+  },
+  {
+    "id": 7,
+    "title": "Гарри Поттер и Дары Смерти",
+    "shortTitle": "Дары Смерти",
+    "year": "2007",
+    "description": "Финал саги. Гарри, Рон и Гермиона отправляются на поиски крестражей и разгадывают тайну Даров Смерти.",
+    "translator": "Росмэн",
+    "cover": "covers/cover_7.jpg",
+    "chapterCount": 37,
+    "wordCount": 177905,
+    "chapterTitles": [
+      "Глава 1 — ВОЗВЫШЕНИЕ ТЕМНОГО ЛОРДА",
+      "Глава 2 — ПАМЯТИ УСОПШЕГО",
+      "Глава 3 — ДУРСЛИ ОТЪЕЗЖАЮТ",
+      "Глава 4 — СЕМЕРО ПОТТЕРОВ",
+      "Глава 5 — ПАВШИЙ ВОИН",
+      "Глава 6 — УПЫРЬ В ПИЖАМЕ",
+      "Глава 7 — ЗАВЕЩАНИЕ АЛЬБУСА ДАМБЛДОРА",
+      "Глава 8 — СВАДЬБА",
+      "Глава 9 — УКРЫТИЕ",
+      "Глава 10 — РАССКАЗ КИКИМЕРА",
+      "Глава 11 — ВЗЯТКА",
+      "Глава 12 — МАГИЯ — СИЛА",
+      "Глава 13 — КОМИССИЯ ПО УЧЕТУ МАГЛОРОЖДЕННЫХ",
+      "Глава 14 — ВОР",
+      "Глава 15 — МЕСТЬ ГОБЛИНА",
+      "Глава 16 — ГОДРИКОВА ВПАДИНА",
+      "Глава 17 — СЕКРЕТ БАТИЛЬДЫ",
+      "Глава 18 — «ЖИЗНЬ И ОБМАНЫ АЛЬБУСА ДАМБЛДОРА»",
+      "Глава 19 — СЕРЕБРЯНАЯ ЛАНЬ",
+      "Глава 20 — КСЕНОФИЛИУС ЛАВГУД",
+      "Глава 21 — СКАЗКА О ТРЕХ БРАТЬЯХ",
+      "Глава 22 — ДАРЫ СМЕРТИ",
+      "Глава 23 — В ПОМЕСТЬЕ МАЛФОЕВ",
+      "Глава 24 — МАСТЕР ВОЛШЕБНЫХ ПАЛОЧЕК",
+      "Глава 25 — КОТТЕДЖ «РАКУШКА»",
+      "Глава 26 — «ГРИНГОТТС»",
+      "Глава 27 — ПОСЛЕДНИЙ ТАЙНИК",
+      "Глава 28 — ПРОПАВШЕЕ ЗЕРКАЛО",
+      "Глава 29 — ИСЧЕЗНУВШАЯ ДИАДЕМА",
+      "Глава 30 — СЕВЕРУСА СНЕГГА СМЕЩАЮТ С ДОЛЖНОСТИ",
+      "Глава 31 — БИТВА ЗА ХОГВАРТС",
+      "Глава 32 — БУЗИННАЯ ПАЛОЧКА",
+      "Глава 33 — ИСТОРИЯ ПРИНЦА",
+      "Глава 34 — СНОВА В ЛЕСУ",
+      "Глава 35 — КИНГС-КРОСС",
+      "Глава 36 — ИЗЪЯН В ПЛАНЕ",
+      "Эпилог — ДЕВЯТНАДЦАТЬ ЛЕТ СПУСТЯ"
+    ],
+    "roman": "VII"
+  }
+];
+
+    const STATE_KEY = 'hp_rosman_reader_v1';
+    const bookCache = {};
+
+    let state = {
+      theme: 'parchment',
+      fontFamily: 'serif',
+      fontSize: 18,
+      lineHeight: 1.68,
+      textAlign: 'justify',
+      lastBookId: null,
+      booksProgress: {}, // { [bookId]: { chapterIndex: 0, paraIndex: 0, maxChapter: 0, updatedAt: 0 } }
+      bookmarks: [] // [{ id, bookId, chapterIndex, paraIndex, snippet, createdAt }]
+    };
+
+    let currentBook = null;
+    let currentChapterIndex = 0;
+    let currentVisiblePara = 0;
+    let lastScrollY = 0;
+
+    // Telegram WebApp integration
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+    function haptic(type = 'light') {
+      try {
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(type);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign({}, state, parsed);
+        }
+      } catch (e) {}
+      applyVisualSettings();
+      updateBookmarksBadge();
+    }
+
+    function saveState() {
+      try {
+        const payload = JSON.stringify(state);
+        localStorage.setItem(STATE_KEY, payload);
+        if (tg && tg.CloudStorage) {
+          tg.CloudStorage.setItem(STATE_KEY, payload, () => {});
+        }
+      } catch (e) {}
+    }
+
+    function applyVisualSettings() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const root = document.documentElement.style;
+      root.setProperty('--reader-font', state.fontFamily === 'serif'
+        ? 'Georgia, "Iowan Old Style", "Charter", "Times New Roman", serif'
+        : '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif');
+      root.setProperty('--reader-size', state.fontSize + 'px');
+      root.setProperty('--reader-lh', String(state.lineHeight));
+      root.setProperty('--reader-align', state.textAlign);
+
+      // Sync Telegram header/background colors
+      if (tg) {
+        const themeBgMap = { parchment: '#F4EFE4', light: '#F7F7F5', night: '#0F141F', oled: '#050507' };
+        const bgHex = themeBgMap[state.theme] || '#F4EFE4';
+        try {
+          if (tg.setBackgroundColor) tg.setBackgroundColor(bgHex);
+          if (tg.setHeaderColor) tg.setHeaderColor(bgHex);
+        } catch (e) {}
+      }
+
+      // Update Settings UI active states
+      document.querySelectorAll('[data-theme-choice]').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-theme-choice') === state.theme);
+      });
+      const serifBtn = document.getElementById('fontSerifBtn');
+      const sansBtn = document.getElementById('fontSansBtn');
+      if (serifBtn && sansBtn) {
+        serifBtn.classList.toggle('active', state.fontFamily === 'serif');
+        sansBtn.classList.toggle('active', state.fontFamily === 'sans');
+      }
+      const sizeLbl = document.getElementById('fontSizeLabel');
+      if (sizeLbl) sizeLbl.textContent = state.fontSize + ' px';
+      document.querySelectorAll('[data-lh]').forEach(el => {
+        el.classList.toggle('active', Math.abs(parseFloat(el.getAttribute('data-lh')) - state.lineHeight) < 0.02);
+      });
+      document.querySelectorAll('[data-align]').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-align') === state.textAlign);
+      });
+    }
+
+    function setTheme(t) { state.theme = t; haptic('light'); applyVisualSettings(); saveState(); }
+    function setFontFamily(f) { state.fontFamily = f; haptic('light'); applyVisualSettings(); saveState(); }
+    function changeFontSize(delta) {
+      state.fontSize = Math.max(14, Math.min(26, state.fontSize + delta));
+      haptic('light'); applyVisualSettings(); saveState();
+    }
+    function setLineHeight(lh) { state.lineHeight = lh; haptic('light'); applyVisualSettings(); saveState(); }
+    function setTextAlign(al) { state.textAlign = al; haptic('light'); applyVisualSettings(); saveState(); }
+
+    function renderLibrary() {
+      const slot = document.getElementById('continueReadingSlot');
+      const grid = document.getElementById('booksGrid');
+
+      // Render Continue Reading card if lastBookId exists
+      const activeId = state.lastBookId || 1;
+      const activeMeta = CATALOG.find(b => b.id === activeId) || CATALOG[0];
+      const prog = state.booksProgress[activeMeta.id] || { chapterIndex: 0, paraIndex: 0, maxChapter: 0 };
+      const chIdx = Math.min(prog.chapterIndex || 0, activeMeta.chapterCount - 1);
+      const pct = Math.min(100, Math.round(((chIdx + (prog.paraIndex > 5 ? 0.5 : 0.1)) / activeMeta.chapterCount) * 100));
+      const hasStarted = Boolean(state.lastBookId);
+
+      slot.innerHTML = `
+        <div class="continue-card" onclick="openBook(${activeMeta.id}, ${chIdx}, ${prog.paraIndex || 0})">
+          <img class="continue-cover" src="${activeMeta.cover}" alt="${activeMeta.title}" />
+          <div class="continue-info">
+            <div class="continue-eyebrow">
+              <span>${hasStarted ? '⚡ Продолжить чтение' : '✨ Начать чтение с 1-й книги'}</span>
+            </div>
+            <h3 class="continue-book">${activeMeta.title}</h3>
+            <div class="continue-chapter">${activeMeta.chapterTitles[chIdx] || 'Глава 1'}</div>
+            <div class="progress-row">
+              <div class="progress-track"><div class="progress-fill" style="width:${hasStarted ? pct : 4}%"></div></div>
+              <span class="progress-label">Гл. ${chIdx + 1} из ${activeMeta.chapterCount} • ${hasStarted ? pct : 0}%</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML = CATALOG.map(b => {
+        const bp = state.booksProgress[b.id];
+        const cIdx = bp ? Math.min(bp.chapterIndex || 0, b.chapterCount - 1) : 0;
+        const bPct = bp ? Math.min(100, Math.round(((cIdx + 0.5) / b.chapterCount) * 100)) : 0;
+        const hours = Math.max(3, Math.round(b.wordCount / 11500));
+        const statusText = bp
+          ? `Глава ${cIdx + 1} из ${b.chapterCount} • ${bPct}%`
+          : `${b.chapterCount} глав • ~${hours} ч чтения`;
+
+        return `
+          <div class="book-card">
+            <div class="book-cover-wrap" onclick="openBook(${b.id})">
+              <img class="book-cover" src="${b.cover}" alt="${b.title}" loading="lazy" />
+              <span class="book-roman-badge">${b.roman}</span>
+            </div>
+            <div class="book-body">
+              <div>
+                <div class="book-top-meta">КНИГА ${b.roman} • ${b.year} • РОСМЭН</div>
+                <h3 class="book-title" onclick="openBook(${b.id})">${b.title}</h3>
+                <p class="book-desc">${b.description}</p>
+              </div>
+              <div>
+                <div class="progress-row" style="margin-bottom:8px;">
+                  <div class="progress-track"><div class="progress-fill" style="width:${bPct}%"></div></div>
+                  <span class="progress-label">${statusText}</span>
+                </div>
+                <div class="book-actions">
+                  <button class="btn-primary" onclick="openBook(${b.id})">
+                    📖 ${bp ? 'Продолжить' : 'Читать'}
+                  </button>
+                  <button class="btn-secondary" onclick="previewBookToc(${b.id})">
+                    ☰ Главы (${b.chapterCount})
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function fetchBookData(bookId) {
+      if (bookCache[bookId]) return bookCache[bookId];
+      const resp = await fetch(`books/book_${bookId}.json`);
+      if (!resp.ok) throw new Error('Не удалось загрузить книгу');
+      const data = await resp.json();
+      bookCache[bookId] = data;
+      return data;
+    }
+
+    async function openBook(bookId, chapterIndex = null, paraIndex = null) {
+      haptic('light');
+      const saved = state.booksProgress[bookId];
+      const targetCh = chapterIndex !== null ? chapterIndex : (saved ? saved.chapterIndex : 0);
+      const targetPara = paraIndex !== null ? paraIndex : (saved ? saved.paraIndex : 0);
+
+      try {
+        document.getElementById('libraryView').classList.add('hidden');
+        document.getElementById('appHeader').classList.add('hidden');
+        document.getElementById('readerView').classList.add('active');
+        document.getElementById('readingProgressBar').style.display = 'block';
+
+        if (tg && tg.BackButton) {
+          tg.BackButton.show();
+        }
+
+        if (!bookCache[bookId]) {
+          document.getElementById('chapterTitle').textContent = 'Загрузка книги…';
+          document.getElementById('readerContent').innerHTML = '';
+        }
+
+        currentBook = await fetchBookData(bookId);
+        state.lastBookId = bookId;
+        renderChapter(targetCh, targetPara);
+      } catch (err) {
+        showToast('Ошибка загрузки книги');
+        closeReader();
+      }
+    }
+
+    function renderChapter(chIdx, scrollToPara = 0) {
+      if (!currentBook) return;
+      const chapters = currentBook.chapters;
+      currentChapterIndex = Math.max(0, Math.min(chapters.length - 1, chIdx));
+      const ch = chapters[currentChapterIndex];
+
+      // Save progress immediately
+      const prevProg = state.booksProgress[currentBook.id] || { maxChapter: 0 };
+      state.booksProgress[currentBook.id] = {
+        chapterIndex: currentChapterIndex,
+        paraIndex: scrollToPara || 0,
+        maxChapter: Math.max(prevProg.maxChapter || 0, currentChapterIndex),
+        updatedAt: Date.now()
+      };
+      saveState();
+
+      // Topbar & Header
+      document.getElementById('readerBookName').textContent = currentBook.title;
+      document.getElementById('readerChName').textContent = `${ch.label} из ${currentBook.chapterCount} ▾`;
+      document.getElementById('chapterEyebrow').textContent = `Книга ${currentBook.roman} • ${ch.label}`;
+      document.getElementById('chapterTitle').textContent = ch.title;
+
+      const words = ch.paragraphs.reduce((acc, p) => acc + (p === '***' ? 0 : p.split(/\s+/).length), 0);
+      const mins = Math.max(1, Math.round(words / 190));
+      document.getElementById('chapterMeta').textContent = `${words.toLocaleString('ru-RU')} слов • ~${mins} мин чтения`;
+
+      // Render paragraphs
+      let firstRealSet = false;
+      const htmlParas = ch.paragraphs.map((p, idx) => {
+        if (p === '***') {
+          return `<div class="scene-break" data-p-idx="${idx}">✦ ✦ ✦</div>`;
+        }
+        const cls = !firstRealSet ? (firstRealSet = true, ' class="first-para"') : '';
+        return `<p id="p-${idx}" data-p-idx="${idx}"${cls}>${escapeHtml(p)}</p>`;
+      }).join('');
+      document.getElementById('readerContent').innerHTML = htmlParas;
+
+      // Footer buttons
+      const prevBtn = document.getElementById('prevChapterBtn');
+      const nextBtn = document.getElementById('nextChapterBtn');
+      if (currentChapterIndex > 0) {
+        prevBtn.disabled = false;
+        document.getElementById('prevChapterLabel').textContent = chapters[currentChapterIndex - 1].fullTitle;
+      } else {
+        prevBtn.disabled = true;
+        document.getElementById('prevChapterLabel').textContent = 'Начало книги';
+      }
+      if (currentChapterIndex < chapters.length - 1) {
+        nextBtn.disabled = false;
+        document.getElementById('nextChapterLabel').textContent = chapters[currentChapterIndex + 1].fullTitle;
+      } else {
+        nextBtn.disabled = true;
+        document.getElementById('nextChapterLabel').textContent = 'Конец книги';
+      }
+
+      updateBookmarkButtonState();
+      document.getElementById('readerTopbar').classList.remove('autohide');
+
+      // Scroll to target paragraph or top
+      setTimeout(() => {
+        if (scrollToPara > 0) {
+          const targetEl = document.getElementById(`p-${scrollToPara}`);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+            window.scrollBy(0, -68);
+            targetEl.classList.add('highlight-flash');
+            setTimeout(() => targetEl.classList.remove('highlight-flash'), 1600);
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }, 20);
+    }
+
+    function stepChapter(delta) {
+      if (!currentBook) return;
+      const nextIdx = currentChapterIndex + delta;
+      if (nextIdx >= 0 && nextIdx < currentBook.chapters.length) {
+        haptic('medium');
+        renderChapter(nextIdx, 0);
+      }
+    }
+
+    function closeReader() {
+      haptic('light');
+      document.getElementById('readerView').classList.remove('active');
+      document.getElementById('readingProgressBar').style.display = 'none';
+      document.getElementById('libraryView').classList.remove('hidden');
+      document.getElementById('appHeader').classList.remove('hidden');
+      if (tg && tg.BackButton) tg.BackButton.hide();
+      renderLibrary();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    // Scroll progress & active paragraph tracker
+    window.addEventListener('scroll', () => {
+      const readerView = document.getElementById('readerView');
+      if (!readerView.classList.contains('active') || !currentBook) return;
+
+      const scrollY = window.scrollY || window.pageYOffset;
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.max(0, Math.min(100, (scrollY / docH) * 100));
+      document.getElementById('readingProgressFill').style.width = pct.toFixed(1) + '%';
+
+      // Auto-hide topbar on downward scroll
+      const topbar = document.getElementById('readerTopbar');
+      if (scrollY > 120 && scrollY - lastScrollY > 12) {
+        topbar.classList.add('autohide');
+      } else if (lastScrollY - scrollY > 10 || scrollY < 80) {
+        topbar.classList.remove('autohide');
+      }
+      lastScrollY = scrollY;
+
+      // Throttle paragraph saving
+      if (!window.__scrollSaveTimer) {
+        window.__scrollSaveTimer = setTimeout(() => {
+          window.__scrollSaveTimer = null;
+          detectCurrentParagraph();
+        }, 450);
+      }
+    }, { passive: true });
+
+    function detectCurrentParagraph() {
+      if (!currentBook) return;
+      const paras = document.querySelectorAll('#readerContent [data-p-idx]');
+      let foundIdx = 0;
+      for (let i = 0; i < paras.length; i++) {
+        const rect = paras[i].getBoundingClientRect();
+        if (rect.bottom > 85) {
+          foundIdx = parseInt(paras[i].getAttribute('data-p-idx'), 10) || 0;
+          break;
+        }
+      }
+      currentVisiblePara = foundIdx;
+      const bp = state.booksProgress[currentBook.id] || {};
+      bp.chapterIndex = currentChapterIndex;
+      bp.paraIndex = foundIdx;
+      bp.updatedAt = Date.now();
+      state.booksProgress[currentBook.id] = bp;
+      saveState();
+      updateBookmarkButtonState();
+    }
+
+    // Sheets Management
+    function openSheet(id) {
+      document.getElementById('sheetBackdrop').classList.add('open');
+      document.querySelectorAll('.sheet').forEach(s => s.classList.remove('open'));
+      document.getElementById(id).classList.add('open');
+    }
+    function closeAllSheets() {
+      document.getElementById('sheetBackdrop').classList.remove('open');
+      document.querySelectorAll('.sheet').forEach(s => s.classList.remove('open'));
+    }
+
+    function openSettingsSheet() {
+      haptic('light');
+      applyVisualSettings();
+      openSheet('settingsSheet');
+    }
+
+    async function previewBookToc(bookId) {
+      haptic('light');
+      const meta = CATALOG.find(b => b.id === bookId);
+      if (!meta) return;
+      const bp = state.booksProgress[bookId];
+      const curCh = bp ? bp.chapterIndex : -1;
+      document.getElementById('tocSheetTitle').textContent = meta.title;
+      document.getElementById('tocList').innerHTML = meta.chapterTitles.map((t, idx) => {
+        const parts = t.split(' — ');
+        const numLbl = parts[0] || `Глава ${idx + 1}`;
+        const nameLbl = parts.slice(1).join(' — ') || t;
+        return `
+          <button class="toc-item ${idx === curCh ? 'current' : ''}" onclick="closeAllSheets(); openBook(${bookId}, ${idx}, 0)">
+            <div class="toc-item-left">
+              <div class="toc-item-num">${escapeHtml(numLbl)}</div>
+              <div class="toc-item-name">${escapeHtml(nameLbl)}</div>
+            </div>
+            <span class="toc-item-badge">${idx === curCh ? 'Читаете' : (bp && idx < curCh ? '✓' : '→')}</span>
+          </button>
+        `;
+      }).join('');
+      openSheet('tocSheet');
+    }
+
+    function openTocSheet() {
+      if (!currentBook) return;
+      haptic('light');
+      document.getElementById('tocSheetTitle').textContent = currentBook.title;
+      document.getElementById('tocList').innerHTML = currentBook.chapters.map((c, idx) => `
+        <button class="toc-item ${idx === currentChapterIndex ? 'current' : ''}" onclick="closeAllSheets(); renderChapter(${idx}, 0)">
+          <div class="toc-item-left">
+            <div class="toc-item-num">${escapeHtml(c.label)}</div>
+            <div class="toc-item-name">${escapeHtml(c.title)}</div>
+          </div>
+          <span class="toc-item-badge">${idx === currentChapterIndex ? 'Сейчас' : (idx < currentChapterIndex ? '✓' : '')}</span>
+        </button>
+      `).join('');
+      openSheet('tocSheet');
+    }
+
+    // Search inside active book
+    function openSearchSheet() {
+      if (!currentBook) return;
+      haptic('light');
+      document.getElementById('searchSheetTitle').textContent = `Поиск • Книга ${currentBook.roman}`;
+      const inp = document.getElementById('bookSearchInput');
+      inp.value = '';
+      document.getElementById('searchResultsList').innerHTML = '<div style="color:var(--text-muted);font-size:13px;text-align:center;padding:18px;">Введите минимум 2 символа для поиска по всем главам этой книги</div>';
+      openSheet('searchSheet');
+      setTimeout(() => inp.focus(), 180);
+    }
+
+    function runBookSearch(query) {
+      if (!currentBook) return;
+      const q = (query || '').trim().toLowerCase();
+      const box = document.getElementById('searchResultsList');
+      if (q.length < 2) {
+        box.innerHTML = '<div style="color:var(--text-muted);font-size:13px;text-align:center;padding:18px;">Введите минимум 2 символа для поиска</div>';
+        return;
+      }
+      const matches = [];
+      for (let cIdx = 0; cIdx < currentBook.chapters.length; cIdx++) {
+        const ch = currentBook.chapters[cIdx];
+        for (let pIdx = 0; pIdx < ch.paragraphs.length; pIdx++) {
+          const p = ch.paragraphs[pIdx];
+          const pos = p.toLowerCase().indexOf(q);
+          if (pos !== -1) {
+            const start = Math.max(0, pos - 45);
+            const end = Math.min(p.length, pos + q.length + 65);
+            const prefix = start > 0 ? '…' : '';
+            const suffix = end < p.length ? '…' : '';
+            const before = escapeHtml(p.slice(start, pos));
+            const hit = escapeHtml(p.slice(pos, pos + q.length));
+            const after = escapeHtml(p.slice(pos + q.length, end));
+            matches.push({
+              cIdx, pIdx,
+              chTitle: ch.fullTitle,
+              snippetHtml: `${prefix}${before}<mark>${hit}</mark>${after}${suffix}`
+            });
+            if (matches.length >= 40) break;
+          }
+        }
+        if (matches.length >= 40) break;
+      }
+      if (!matches.length) {
+        box.innerHTML = '<div style="color:var(--text-muted);font-size:13px;text-align:center;padding:18px;">Ничего не найдено</div>';
+        return;
+      }
+      box.innerHTML = matches.map(m => `
+        <div class="search-result-item" onclick="closeAllSheets(); renderChapter(${m.cIdx}, ${m.pIdx})">
+          <div class="search-result-ch">${escapeHtml(m.chTitle)}</div>
+          <div class="search-result-text">${m.snippetHtml}</div>
+        </div>
+      `).join('');
+    }
+
+    // Bookmarks
+    function updateBookmarksBadge() {
+      const badge = document.getElementById('bookmarksCountBadge');
+      if (badge) badge.textContent = String((state.bookmarks || []).length);
+    }
+
+    function updateBookmarkButtonState() {
+      if (!currentBook) return;
+      const btn = document.getElementById('bookmarkToggleBtn');
+      const exists = (state.bookmarks || []).some(b => b.bookId === currentBook.id && b.chapterIndex === currentChapterIndex);
+      if (btn) btn.classList.toggle('active', exists);
+    }
+
+    function toggleCurrentBookmark() {
+      if (!currentBook) return;
+      haptic('medium');
+      detectCurrentParagraph();
+      const idx = (state.bookmarks || []).findIndex(b => b.bookId === currentBook.id && b.chapterIndex === currentChapterIndex);
+      if (idx !== -1) {
+        state.bookmarks.splice(idx, 1);
+        showToast('Закладка удалена');
+      } else {
+        const ch = currentBook.chapters[currentChapterIndex];
+        const rawP = ch.paragraphs[currentVisiblePara] || ch.paragraphs[0] || '';
+        const snippet = rawP.slice(0, 110) + (rawP.length > 110 ? '…' : '');
+        state.bookmarks.unshift({
+          id: Date.now(),
+          bookId: currentBook.id,
+          bookTitle: currentBook.title,
+          chapterIndex: currentChapterIndex,
+          chapterTitle: ch.fullTitle,
+          paraIndex: currentVisiblePara,
+          snippet,
+          createdAt: Date.now()
+        });
+        showToast('Закладка сохранена 🔖');
+      }
+      saveState();
+      updateBookmarksBadge();
+      updateBookmarkButtonState();
+    }
+
+    function openBookmarksSheet() {
+      haptic('light');
+      const box = document.getElementById('bookmarksList');
+      const list = state.bookmarks || [];
+      if (!list.length) {
+        box.innerHTML = '<div style="color:var(--text-muted);font-size:13px;text-align:center;padding:24px 12px;">У вас пока нет закладок.<br><br>Нажмите на иконку 🔖 во время чтения любой главы, чтобы сохранить место.</div>';
+      } else {
+        box.innerHTML = list.map((b, i) => `
+          <div class="search-result-item" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+            <div style="flex:1;min-width:0;" onclick="closeAllSheets(); openBook(${b.bookId}, ${b.chapterIndex}, ${b.paraIndex || 0})">
+              <div class="search-result-ch">${escapeHtml(b.bookTitle)} • ${escapeHtml(b.chapterTitle)}</div>
+              <div class="search-result-text">«${escapeHtml(b.snippet)}»</div>
+            </div>
+            <button class="sheet-close" style="width:26px;height:26px;font-size:13px;flex-shrink:0;" onclick="removeBookmark(${i})">✕</button>
+          </div>
+        `).join('');
+      }
+      openSheet('bookmarksSheet');
+    }
+
+    function removeBookmark(index) {
+      state.bookmarks.splice(index, 1);
+      saveState();
+      updateBookmarksBadge();
+      updateBookmarkButtonState();
+      openBookmarksSheet();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Init
+    (function init() {
+      loadState();
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          if (tg.BackButton) {
+            tg.BackButton.onClick(() => {
+              const anySheetOpen = document.querySelector('.sheet.open');
+              if (anySheetOpen) {
+                closeAllSheets();
+              } else if (document.getElementById('readerView').classList.contains('active')) {
+                closeReader();
+              }
+            });
+          }
+          if (tg.CloudStorage) {
+            tg.CloudStorage.getItem(STATE_KEY, (err, val) => {
+              if (!err && val) {
+                try {
+                  const remote = JSON.parse(val);
+                  if (remote && (!state.lastBookId && remote.lastBookId)) {
+                    state = Object.assign({}, state, remote);
+                    applyVisualSettings();
+                    updateBookmarksBadge();
+                    renderLibrary();
+                  }
+                } catch (e) {}
+              }
+            });
+          }
+        } catch (e) {}
+      }
+      renderLibrary();
+
+      // Support ?book=N query param
+      const params = new URLSearchParams(window.location.search);
+      const bParam = parseInt(params.get('book'), 10);
+      if (bParam >= 1 && bParam <= 7) {
+        openBook(bParam);
+      }
+    })();
+  </script>
+</body>
+</html>
