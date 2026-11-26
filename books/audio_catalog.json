@@ -1,0 +1,1674 @@
+{
+  "1": {
+    "bookId": 1,
+    "narrator": "Александр Клюквин",
+    "translator": "Росмэн",
+    "totalDuration": "11 ч 20 мин",
+    "selfHostedCdn": true,
+    "tracks": [
+      {
+        "ch": 0,
+        "num": 1,
+        "title": "Глава 1. Мальчик, который выжил",
+        "durationStr": "39:08",
+        "durationSec": 2348,
+        "streamUrl": "https://stat4.deti-online.com/s/8AR_8WSHPkEBDfsLC_9JsQ/1796940000/audio/book/b/16/15095/glava-1-malchik-kotoryy-vyzhil.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_01.mp3"
+      },
+      {
+        "ch": 1,
+        "num": 2,
+        "title": "Глава 2. Исчезнувшее стекло",
+        "durationStr": "27:19",
+        "durationSec": 1639,
+        "streamUrl": "https://stat4.deti-online.com/s/HNeZUTumzbfl8mlRw0wRZA/1796940000/audio/book/0/71/15096/glava-2-ischeznuvshee-steklo.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_02.mp3"
+      },
+      {
+        "ch": 2,
+        "num": 3,
+        "title": "Глава 3. Письма невесть от кого",
+        "durationStr": "32:09",
+        "durationSec": 1929,
+        "streamUrl": "https://stat4.deti-online.com/s/UwqY3WQ31ZZBA4e5YQQ2ZQ/1796940000/audio/book/e/e0/15097/glava-3-pisma-nevest-ot-kogo.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_03.mp3"
+      },
+      {
+        "ch": 3,
+        "num": 4,
+        "title": "Глава 4. Хранитель ключей",
+        "durationStr": "34:13",
+        "durationSec": 2053,
+        "streamUrl": "https://stat4.deti-online.com/s/q6DqADWv-nffPIVJbQ6ulg/1796940000/audio/book/a/37/15098/glava-4-hranitel-klyuchey.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_04.mp3"
+      },
+      {
+        "ch": 4,
+        "num": 5,
+        "title": "Глава 5. Косой переулок",
+        "durationStr": "58:59",
+        "durationSec": 3539,
+        "streamUrl": "https://stat4.deti-online.com/s/UDNeVwom5aVawUaL6shqEg/1796940000/audio/book/d/a3/15099/glava-5-kosoy-pereulok.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_05.mp3"
+      },
+      {
+        "ch": 5,
+        "num": 6,
+        "title": "Глава 6. Путешествие с платформы номер 9 и 3/4",
+        "durationStr": "49:55",
+        "durationSec": 2995,
+        "streamUrl": "https://stat4.deti-online.com/s/MTKDoc7CaBJNae9aPoQgZg/1796940000/audio/book/8/45/15100/glava-6-puteshestvie-s-platformy-nomer-9-i-3-4.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_06.mp3"
+      },
+      {
+        "ch": 6,
+        "num": 7,
+        "title": "Глава 7. Распределяющая шляпа",
+        "durationStr": "38:10",
+        "durationSec": 2290,
+        "streamUrl": "https://stat4.deti-online.com/s/04swOstLV9pKXZBD-M7zMw/1796940000/audio/book/0/bb/15101/glava-7-raspredelyayuschaya-shlyapa.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_07.mp3"
+      },
+      {
+        "ch": 7,
+        "num": 8,
+        "title": "Глава 8. Специалист по волшебному зельеваренью",
+        "durationStr": "27:12",
+        "durationSec": 1632,
+        "streamUrl": "https://stat4.deti-online.com/s/l5yQnXXO6MTDgkCSO_GLpw/1796940000/audio/book/5/75/15102/glava-8-specialist-po-volshebnomu-zelevarenyu.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_08.mp3"
+      },
+      {
+        "ch": 8,
+        "num": 9,
+        "title": "Глава 9. Полночная дуэль",
+        "durationStr": "42:53",
+        "durationSec": 2573,
+        "streamUrl": "https://stat4.deti-online.com/s/3aYUmkpVjd44-t5mEJmWaQ/1796940000/audio/book/a/3c/15103/glava-9-polnochnaya-duel.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_09.mp3"
+      },
+      {
+        "ch": 9,
+        "num": 10,
+        "title": "Глава 10. Хэллоуин",
+        "durationStr": "37:31",
+        "durationSec": 2251,
+        "streamUrl": "https://stat4.deti-online.com/s/WJfTqNnC4HbZiI7jJBrqnA/1796940000/audio/book/c/13/15104/glava-10-hellouin.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_10.mp3"
+      },
+      {
+        "ch": 10,
+        "num": 11,
+        "title": "Глава 11. Квиддич",
+        "durationStr": "30:17",
+        "durationSec": 1817,
+        "streamUrl": "https://stat4.deti-online.com/s/I3tIf4kK3y-gSFTs7_nMpw/1796940000/audio/book/b/72/15105/glava-11-kviddich.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_11.mp3"
+      },
+      {
+        "ch": 11,
+        "num": 12,
+        "title": "Глава 12. Зеркало еиналеж",
+        "durationStr": "50:51",
+        "durationSec": 3051,
+        "streamUrl": "https://stat4.deti-online.com/s/s3FSVyAfB5EvYyHiqR7_YQ/1796940000/audio/book/3/14/15106/glava-12-zerkalo-einalezh.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_12.mp3"
+      },
+      {
+        "ch": 12,
+        "num": 13,
+        "title": "Глава 13. Николас Фламель",
+        "durationStr": "26:38",
+        "durationSec": 1598,
+        "streamUrl": "https://stat4.deti-online.com/s/FMplXJ6mp8PxDqC1euvgJA/1796940000/audio/book/2/5b/15107/glava-13-nikolas-flamel.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_13.mp3"
+      },
+      {
+        "ch": 13,
+        "num": 14,
+        "title": "Глава 14. Дракон по имени Норберт",
+        "durationStr": "30:18",
+        "durationSec": 1818,
+        "streamUrl": "https://stat4.deti-online.com/s/kIlT2JoM9wb5SOUmM2YXLA/1796940000/audio/book/c/44/15108/glava-14-drakon-po-imeni-norbert.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_14.mp3"
+      },
+      {
+        "ch": 14,
+        "num": 15,
+        "title": "Глава 15. Запретный лес",
+        "durationStr": "41:15",
+        "durationSec": 2475,
+        "streamUrl": "https://stat4.deti-online.com/s/kLQp7Ckrzoh5bhPuvKlZHQ/1796940000/audio/book/e/d9/15109/glava-15-zapretnyy-les.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_15.mp3"
+      },
+      {
+        "ch": 15,
+        "num": 16,
+        "title": "Глава 16. Прыжок в люк",
+        "durationStr": "55:06",
+        "durationSec": 3306,
+        "streamUrl": "https://stat4.deti-online.com/s/TWrfPzf7SlcPl39y_yo-8w/1796940000/audio/book/7/77/15110/glava-16-pryzhok-v-lyuk.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_16.mp3"
+      },
+      {
+        "ch": 16,
+        "num": 17,
+        "title": "Глава 17. Человек с двумя лицами",
+        "durationStr": "54:15",
+        "durationSec": 3255,
+        "streamUrl": "https://stat4.deti-online.com/s/WH6gTybbf17a2crcFLVLLA/1796940000/audio/book/5/0d/15111/glava-17-chelovek-s-dvumya-licami.mp3",
+        "cdnUrl": "https://berich-baib.github.io/hp-audio-b1/book_1/ch_17.mp3"
+      }
+    ]
+  },
+  "2": {
+    "bookId": 2,
+    "narrator": "Александр Клюквин",
+    "translator": "Росмэн",
+    "totalDuration": "10 ч 30 мин",
+    "selfHostedCdn": false,
+    "tracks": [
+      {
+        "ch": 0,
+        "num": 1,
+        "title": "Глава 1. День рождения - хуже некуда",
+        "durationStr": "19:38",
+        "durationSec": 1178,
+        "streamUrl": "https://stat4.deti-online.com/s/0fRaAxI7FWqovGGtsosQkg/1796940000/audio/book/a/c9/15112/glava-1-den-rozhdeniya-huzhe-nekuda.mp3"
+      },
+      {
+        "ch": 1,
+        "num": 2,
+        "title": "Глава 2. Добби предупреждает об опасности",
+        "durationStr": "23:49",
+        "durationSec": 1429,
+        "streamUrl": "https://stat4.deti-online.com/s/LYWt_eAwysNJFnEyOFTeKA/1796940000/audio/book/1/5f/15113/glava-2-dobbi-preduprezhdaet-ob-opasnosti.mp3"
+      },
+      {
+        "ch": 2,
+        "num": 3,
+        "title": "Глава 3. «Нора»",
+        "durationStr": "31:30",
+        "durationSec": 1890,
+        "streamUrl": "https://stat4.deti-online.com/s/1QlkW8tResVNROrXvzrA6g/1796940000/audio/book/4/5d/15114/glava-3-nora.mp3"
+      },
+      {
+        "ch": 3,
+        "num": 4,
+        "title": "Глава 4. «Флориш и Блоттс»",
+        "durationStr": "44:10",
+        "durationSec": 2650,
+        "streamUrl": "https://stat4.deti-online.com/s/OyLbRtQu8PTv3VU3yL2FJQ/1796940000/audio/book/0/9f/15115/glava-4-florish-i-blotts.mp3"
+      },
+      {
+        "ch": 4,
+        "num": 5,
+        "title": "Глава 5. Гремучая ива",
+        "durationStr": "38:59",
+        "durationSec": 2339,
+        "streamUrl": "https://stat4.deti-online.com/s/0evTmjExO7BiHtEtQVgQyg/1796940000/audio/book/4/04/15116/glava-5-gremuchaya-iva.mp3"
+      },
+      {
+        "ch": 5,
+        "num": 6,
+        "title": "Глава 6. Златопуст Локонс",
+        "durationStr": "35:42",
+        "durationSec": 2142,
+        "streamUrl": "https://stat4.deti-online.com/s/we2Dsa6ei3RgqV745gdpQg/1796940000/audio/book/1/3d/15117/glava-6-zlatopust-lokons.mp3"
+      },
+      {
+        "ch": 6,
+        "num": 7,
+        "title": "Глава 7. Грязнокровки и голоса",
+        "durationStr": "34:10",
+        "durationSec": 2050,
+        "streamUrl": "https://stat4.deti-online.com/s/yi0WD4mLYMHXlLohv_YVAA/1796940000/audio/book/9/dd/15118/glava-7-gryaznokrovki-i-golosa.mp3"
+      },
+      {
+        "ch": 7,
+        "num": 8,
+        "title": "Глава 8. Юбилей смерти",
+        "durationStr": "37:19",
+        "durationSec": 2239,
+        "streamUrl": "https://stat4.deti-online.com/s/8O19nIioZGfcJ8XooZ-MkQ/1796940000/audio/book/b/d2/15119/glava-8-yubiley-smerti.mp3"
+      },
+      {
+        "ch": 8,
+        "num": 9,
+        "title": "Глава 9. Слова на стене",
+        "durationStr": "32:20",
+        "durationSec": 1940,
+        "streamUrl": "https://stat4.deti-online.com/s/a52SGc20EYleWpUUu7eBpA/1796940000/audio/book/5/90/15120/glava-9-slova-na-stene.mp3"
+      },
+      {
+        "ch": 9,
+        "num": 10,
+        "title": "Глава 10. Бешеный мяч",
+        "durationStr": "32:38",
+        "durationSec": 1958,
+        "streamUrl": "https://stat4.deti-online.com/s/hEFiA2WupkAwwBbpie_1Ag/1796940000/audio/book/b/91/15121/glava-10-beshenyy-myach.mp3"
+      },
+      {
+        "ch": 10,
+        "num": 11,
+        "title": "Глава 11. Дуэльный клуб",
+        "durationStr": "38:27",
+        "durationSec": 2307,
+        "streamUrl": "https://stat4.deti-online.com/s/pPwCBQXFHDxucFqC_A4DGw/1796940000/audio/book/6/e0/15122/glava-11-duelnyy-klub.mp3"
+      },
+      {
+        "ch": 11,
+        "num": 12,
+        "title": "Глава 12. Оборотное зелье",
+        "durationStr": "41:06",
+        "durationSec": 2466,
+        "streamUrl": "https://stat4.deti-online.com/s/2C7wkNB2OLGTNl0kW2HwzQ/1796940000/audio/book/3/7c/15123/glava-12-oborotnoe-zele.mp3"
+      },
+      {
+        "ch": 12,
+        "num": 13,
+        "title": "Глава 13. Волшебный дневник",
+        "durationStr": "37:56",
+        "durationSec": 2276,
+        "streamUrl": "https://stat4.deti-online.com/s/vB_01r5b03cz4q41vtQhGA/1796940000/audio/book/3/63/15124/glava-13-volshebnyy-dnevnik.mp3"
+      },
+      {
+        "ch": 13,
+        "num": 14,
+        "title": "Глава 14. Корнелиус Фадж",
+        "durationStr": "30:38",
+        "durationSec": 1838,
+        "streamUrl": "https://stat4.deti-online.com/s/MQm3wCaVO5XVQCj2NvtrLQ/1796940000/audio/book/2/9b/15125/glava-14-kornelius-fadzh.mp3"
+      },
+      {
+        "ch": 14,
+        "num": 15,
+        "title": "Глава 15. Арагог",
+        "durationStr": "35:06",
+        "durationSec": 2106,
+        "streamUrl": "https://stat4.deti-online.com/s/v0z6w2TMl3Gy7cu-x9bY7w/1796940000/audio/book/e/26/15126/glava-15-aragog.mp3"
+      },
+      {
+        "ch": 15,
+        "num": 16,
+        "title": "Глава 16. Тайная комната",
+        "durationStr": "42:22",
+        "durationSec": 2542,
+        "streamUrl": "https://stat4.deti-online.com/s/Blod8JkLeKXYsFMzhbaP0A/1796940000/audio/book/0/3e/15127/glava-16-taynaya-komnata.mp3"
+      },
+      {
+        "ch": 16,
+        "num": 17,
+        "title": "Глава 17. Наследник Слизерина",
+        "durationStr": "40:38",
+        "durationSec": 2438,
+        "streamUrl": "https://stat4.deti-online.com/s/C8pYctgxeKYYUEL0Nr-ejQ/1796940000/audio/book/0/5e/15128/glava-17-naslednik-slizerina.mp3"
+      },
+      {
+        "ch": 17,
+        "num": 18,
+        "title": "Глава 18. Добби вознагражден",
+        "durationStr": "29:16",
+        "durationSec": 1756,
+        "streamUrl": "https://stat4.deti-online.com/s/W3aOLXQETIoFnW6DLPqlTw/1796940000/audio/book/c/fa/15129/glava-18-dobbi-voznagrazhden.mp3"
+      }
+    ]
+  },
+  "3": {
+    "bookId": 3,
+    "narrator": "Александр Клюквин",
+    "translator": "Росмэн",
+    "totalDuration": "12 ч 40 мин",
+    "selfHostedCdn": false,
+    "tracks": [
+      {
+        "ch": 0,
+        "num": 1,
+        "title": "Глава 1. Совиная почта",
+        "durationStr": "25:37",
+        "durationSec": 1537,
+        "streamUrl": "https://stat4.deti-online.com/s/7F-gNrrj-Z87W2NoqSiRDw/1796940000/audio/book/4/45/15130/glava-1-sovinaya-pochta.mp3"
+      },
+      {
+        "ch": 1,
+        "num": 2,
+        "title": "Глава 2. Большая ошибка тетушки Мардж",
+        "durationStr": "27:05",
+        "durationSec": 1625,
+        "streamUrl": "https://stat4.deti-online.com/s/V97RnoVvu2EtrGMWm2BKfg/1796940000/audio/book/9/e0/15131/glava-2-bolshaya-oshibka-tetushki-mardzh.mp3"
+      },
+      {
+        "ch": 2,
+        "num": 3,
+        "title": "Глава 3. Автобус «Ночной Рыцарь»",
+        "durationStr": "27:56",
+        "durationSec": 1676,
+        "streamUrl": "https://stat4.deti-online.com/s/7BOeDD54bAZqwL_PRgvYqA/1796940000/audio/book/2/5e/15132/glava-3-avtobus-nochnoy-rycar.mp3"
+      },
+      {
+        "ch": 3,
+        "num": 4,
+        "title": "Глава 4. Дырявый котел",
+        "durationStr": "31:47",
+        "durationSec": 1907,
+        "streamUrl": "https://stat4.deti-online.com/s/s_yXCq3iDoqW2O2ovwcbgQ/1796940000/audio/book/a/47/15133/glava-4-dyryavyy-kotel.mp3"
+      },
+      {
+        "ch": 4,
+        "num": 5,
+        "title": "Глава 5. Дементор",
+        "durationStr": "43:55",
+        "durationSec": 2635,
+        "streamUrl": "https://stat4.deti-online.com/s/K0-fhOpPOygXnBkNw5ItqA/1796940000/audio/book/d/de/15134/glava-5-dementor.mp3"
+      },
+      {
+        "ch": 5,
+        "num": 6,
+        "title": "Глава 6. Когти и чаинки",
+        "durationStr": "49:02",
+        "durationSec": 2942,
+        "streamUrl": "https://stat4.deti-online.com/s/Jx6qA_LMLpLUW6hTOagk3w/1796940000/audio/book/8/85/15135/glava-6-kogti-i-chainki.mp3"
+      },
+      {
+        "ch": 6,
+        "num": 7,
+        "title": "Глава 7. Боггарт в шкафу",
+        "durationStr": "28:31",
+        "durationSec": 1711,
+        "streamUrl": "https://stat4.deti-online.com/s/mFZD9YaJX4NBAZYsqieHAw/1796940000/audio/book/b/95/15136/glava-7-boggart-v-shkafu.mp3"
+      },
+      {
+        "ch": 7,
+        "num": 8,
+        "title": "Глава 8. Побег полной дамы",
+        "durationStr": "32:32",
+        "durationSec": 1952,
+        "streamUrl": "https://stat4.deti-online.com/s/Z_odYGTy8SCNl5L74e7ANQ/1796940000/audio/book/7/69/15137/glava-8-pobeg-polnoy-damy.mp3"
+      },
+      {
+        "ch": 8,
+        "num": 9,
+        "title": "Глава 9. Зловещее поражение",
+        "durationStr": "31:53",
+        "durationSec": 1913,
+        "streamUrl": "https://stat4.deti-online.com/s/v4HP0O72zD05YCSgP_YwEg/1796940000/audio/book/c/b3/15138/glava-9-zloveschee-porazhenie.mp3"
+      },
+      {
+        "ch": 9,
+        "num": 10,
+        "title": "Глава 10. Карта мародеров",
+        "durationStr": "45:24",
+        "durationSec": 2724,
+        "streamUrl": "https://stat4.deti-online.com/s/vPPAotmiEIdG27794TpnHQ/1796940000/audio/book/4/21/15139/glava-10-karta-maroderov.mp3"
+      },
+      {
+        "ch": 10,
+        "num": 11,
+        "title": "Глава 11. «Молния»",
+        "durationStr": "36:48",
+        "durationSec": 2208,
+        "streamUrl": "https://stat4.deti-online.com/s/cEdTemIyt1CHMeh_rqMchw/1796940000/audio/book/e/e3/15140/glava-11-molniya.mp3"
+      },
+      {
+        "ch": 11,
+        "num": 12,
+        "title": "Глава 12. Патронус",
+        "durationStr": "37:43",
+        "durationSec": 2263,
+        "streamUrl": "https://stat4.deti-online.com/s/p9MbXlaGvlXUPGLkD2YYeg/1796940000/audio/book/1/24/15141/glava-12-patronus.mp3"
+      },
+      {
+        "ch": 12,
+        "num": 13,
+        "title": "Глава 13. Гриффиндор против Когтеврана",
+        "durationStr": "29:08",
+        "durationSec": 1748,
+        "streamUrl": "https://stat4.deti-online.com/s/KVdV8PRjoQlbG2FQ3YwOjw/1796940000/audio/book/4/85/15142/glava-13-griffindor-protiv-kogtevrana.mp3"
+      },
+      {
+        "ch": 13,
+        "num": 14,
+        "title": "Глава 14. Месть Снегга",
+        "durationStr": "41:39",
+        "durationSec": 2499,
+        "streamUrl": "https://stat4.deti-online.com/s/JVIiORO6Cezp1rocnPEGRw/1796940000/audio/book/c/63/15143/glava-14-mest-snegga.mp3"
+      },
+      {
+        "ch": 14,
+        "num": 15,
+        "title": "Глава 15. Финальный матч",
+        "durationStr": "44:30",
+        "durationSec": 2670,
+        "streamUrl": "https://stat4.deti-online.com/s/FrD0vaOokxS0pWZBFERJqQ/1796940000/audio/book/3/72/15144/glava-15-finalnyy-match.mp3"
+      },
+      {
+        "ch": 15,
+        "num": 16,
+        "title": "Глава 16. Пророчество профессора Трелони",
+        "durationStr": "35:34",
+        "durationSec": 2134,
+        "streamUrl": "https://stat4.deti-online.com/s/612my5M21p_823bY-gAQGA/1796940000/audio/book/c/52/15145/glava-16-prorochestvo-professora-treloni.mp3"
+      },
+      {
+        "ch": 16,
+        "num": 17,
+        "title": "Глава 17. Крыса, Кот и Пес",
+        "durationStr": "30:58",
+        "durationSec": 1858,
+        "streamUrl": "https://stat4.deti-online.com/s/ezq8_xcjGImK7442pMpuVg/1796940000/audio/book/e/a9/15146/glava-17-krysa-kot-i-pes.mp3"
+      },
+      {
+        "ch": 17,
+        "num": 18,
+        "title": "Глава 18. Лунатик, Бродяга, Сохатый и Хвост",
+        "durationStr": "16:34",
+        "durationSec": 994,
+        "streamUrl": "https://stat4.deti-online.com/s/-_4Pk8K9WYf9tptijWnS_A/1796940000/audio/book/6/25/15147/glava-18-lunatik-brodyaga-sohatyy-i-hvost.mp3"
+      },
+      {
+        "ch": 18,
+        "num": 19,
+        "title": "Глава 19. Слуга лорда Волан-де-Морта",
+        "durationStr": "37:51",
+        "durationSec": 2271,
+        "streamUrl": "https://stat4.deti-online.com/s/NtGJMuf_7S7-HPULTnvmEQ/1796940000/audio/book/c/a8/15148/glava-19-sluga-lorda-volan-de-morta.mp3"
+      },
+      {
+        "ch": 19,
+        "num": 20,
+        "title": "Глава 20. Поцелуй дементора",
+        "durationStr": "15:00",
+        "durationSec": 900,
+        "streamUrl": "https://stat4.deti-online.com/s/pC2-8RsN3ljP0McKF5VtHA/1796940000/audio/book/4/58/15149/glava-20-poceluy-dementora.mp3"
+      },
+      {
+        "ch": 20,
+        "num": 21,
+        "title": "Глава 21. Секрет Гермионы",
+        "durationStr": "53:50",
+        "durationSec": 3230,
+        "streamUrl": "https://stat4.deti-online.com/s/o2CYWGtC3SrLPAe8UoTAPg/1796940000/audio/book/c/e3/15150/glava-21-sekret-germiony.mp3"
+      },
+      {
+        "ch": 21,
+        "num": 22,
+        "title": "Глава 22. Снова совиная почта",
+        "durationStr": "35:13",
+        "durationSec": 2113,
+        "streamUrl": "https://stat4.deti-online.com/s/cjXwB4XhabbSNpgGnbplPA/1796940000/audio/book/4/9d/15151/glava-22-snova-sovinaya-pochta.mp3"
+      }
+    ]
+  },
+  "4": {
+    "bookId": 4,
+    "narrator": "Александр Клюквин",
+    "translator": "Росмэн",
+    "totalDuration": "21 ч 20 мин",
+    "selfHostedCdn": false,
+    "tracks": [
+      {
+        "ch": 0,
+        "num": 1,
+        "title": "Глава 1. Дом Реддлов",
+        "durationStr": "28:03",
+        "durationSec": 1683,
+        "streamUrl": "https://stat4.deti-online.com/s/np1eMlpg15tN0BfBZc8Ydg/1796940000/audio/book/d/ff/15152/glava-1-dom-reddlov.mp3"
+      },
+      {
+        "ch": 1,
+        "num": 2,
+        "title": "Глава 2. Шрам",
+        "durationStr": "18:10",
+        "durationSec": 1090,
+        "streamUrl": "https://stat4.deti-online.com/s/9slrWeWy5m5jl2UcoRX2JQ/1796940000/audio/book/9/16/15153/glava-2-shram.mp3"
+      },
+      {
+        "ch": 2,
+        "num": 3,
+        "title": "Глава 3. Приглашение",
+        "durationStr": "21:32",
+        "durationSec": 1292,
+        "streamUrl": "https://stat4.deti-online.com/s/T4_iCPP_BgamxK2qFTdmcA/1796940000/audio/book/9/91/15154/glava-3-priglashenie.mp3"
+      },
+      {
+        "ch": 3,
+        "num": 4,
+        "title": "Глава 4. Возвращение в \"Нору\"",
+        "durationStr": "21:05",
+        "durationSec": 1265,
+        "streamUrl": "https://stat4.deti-online.com/s/9rpD9ZXhquGUG88RXjwhmQ/1796940000/audio/book/f/55/15155/glava-4-vozvraschenie-v-noru.mp3"
+      },
+      {
+        "ch": 4,
+        "num": 5,
+        "title": "Глава 5. \"Ужастики умников Уизли\"",
+        "durationStr": "24:37",
+        "durationSec": 1477,
+        "streamUrl": "https://stat4.deti-online.com/s/uS9vPaEbd4z9E-lRBkUZaQ/1796940000/audio/book/0/f0/15156/glava-5-uzhastiki-umnikov-uizli.mp3"
+      },
+      {
+        "ch": 5,
+        "num": 6,
+        "title": "Глава 6. Портал",
+        "durationStr": "15:51",
+        "durationSec": 951,
+        "streamUrl": "https://stat4.deti-online.com/s/aQ6ymxpuhW815HH4NBYXBA/1796940000/audio/book/f/07/15157/glava-6-portal.mp3"
+      },
+      {
+        "ch": 6,
+        "num": 7,
+        "title": "Глава 7. Бэгмен и Крауч",
+        "durationStr": "36:22",
+        "durationSec": 2182,
+        "streamUrl": "https://stat4.deti-online.com/s/hwJ5GEAhmUAF8O767hM5UQ/1796940000/audio/book/b/55/15158/glava-7-begmen-i-krauch.mp3"
+      },
+      {
+        "ch": 7,
+        "num": 8,
+        "title": "Глава 8. Чемпионат мира по квиддичу",
+        "durationStr": "42:34",
+        "durationSec": 2554,
+        "streamUrl": "https://stat4.deti-online.com/s/jd2NdUe-2mFc4ydrEKTImg/1796940000/audio/book/f/f2/15159/glava-8-chempionat-mira-po-kviddichu.mp3"
+      },
+      {
+        "ch": 8,
+        "num": 9,
+        "title": "Глава 9. Черная метка",
+        "durationStr": "50:47",
+        "durationSec": 3047,
+        "streamUrl": "https://stat4.deti-online.com/s/L1V2AGuE2YQxzksZXQ5Xfw/1796940000/audio/book/9/97/15160/glava-9-chernaya-metka.mp3"
+      },
+      {
+        "ch": 9,
+        "num": 10,
+        "title": "Глава 10. Скандал в министерстве",
+        "durationStr": "22:36",
+        "durationSec": 1356,
+        "streamUrl": "https://stat4.deti-online.com/s/XoZK9z9EKiVGqE-zWScrQw/1796940000/audio/book/a/16/15161/glava-10-skandal-v-ministerstve.mp3"
+      },
+      {
+        "ch": 10,
+        "num": 11,
+        "title": "Глава 11. \"Хогвартс-экспресс\"",
+        "durationStr": "23:42",
+        "durationSec": 1422,
+        "streamUrl": "https://stat4.deti-online.com/s/JgFeJHZli3zNVydcsOQc4g/1796940000/audio/book/9/57/15162/glava-11-hogvarts-ekspress.mp3"
+      },
+      {
+        "ch": 11,
+        "num": 12,
+        "title": "Глава 12. Турнир трёх волшебников",
+        "durationStr": "43:53",
+        "durationSec": 2633,
+        "streamUrl": "https://stat4.deti-online.com/s/JcY3Tt2mEXMkuBKtI7x1TA/1796940000/audio/book/4/13/15163/glava-12-turnir-treh-volshebnikov.mp3"
+      },
+      {
+        "ch": 12,
+        "num": 13,
+        "title": "Глава 13. Грозный глаз Грюм",
+        "durationStr": "31:26",
+        "durationSec": 1886,
+        "streamUrl": "https://stat4.deti-online.com/s/tdl1UTsSzEQ6n5MAaSTz3w/1796940000/audio/book/a/7e/15164/glava-13-groznyy-glaz-gryum.mp3"
+      },
+      {
+        "ch": 13,
+        "num": 14,
+        "title": "Глава 14. Непростительные заклятия",
+        "durationStr": "36:13",
+        "durationSec": 2173,
+        "streamUrl": "https://stat4.deti-online.com/s/TfT6dxWZ9kNDWZqjAG3X6Q/1796940000/audio/book/9/0e/15165/glava-14-neprostitelnye-zaklyatiya.mp3"
+      },
+      {
+        "ch": 14,
+        "num": 15,
+        "title": "Глава 15. Шармбатон и Дурмстранг",
+        "durationStr": "33:23",
+        "durationSec": 2003,
+        "streamUrl": "https://stat4.deti-online.com/s/2YLGCMAL3nL4Wd8tNmq6BA/1796940000/audio/book/1/b8/15166/glava-15-sharmbaton-i-durmstrang.mp3"
+      },
+      {
+        "ch": 15,
+        "num": 16,
+        "title": "Глава 16. Кубок огня",
+        "durationStr": "38:37",
+        "durationSec": 2317,
+        "streamUrl": "https://stat4.deti-online.com/s/zwLBEI_D2nSON3sjDB4vRA/1796940000/audio/book/9/e5/15167/glava-16-kubok-ognya.mp3"
+      },
+      {
+        "ch": 16,
+        "num": 17,
+        "title": "Глава 17. Четыре чемпиона",
+        "durationStr": "25:20",
+        "durationSec": 1520,
+        "streamUrl": "https://stat4.deti-online.com/s/JtjJGOebXSSxIAEyVhZ0dw/1796940000/audio/book/a/25/15168/glava-17-chetyre-chempiona.mp3"
+      },
+      {
+        "ch": 17,
+        "num": 18,
+        "title": "Глава 18. Сколько весят волшебные палочки",
+        "durationStr": "39:16",
+        "durationSec": 2356,
+        "streamUrl": "https://stat4.deti-online.com/s/uIIotlq6J4-dE-bg8T64oA/1796940000/audio/book/0/d9/15169/glava-18-skolko-vesyat-volshebnye-palochki.mp3"
+      },
+      {
+        "ch": 18,
+        "num": 19,
+        "title": "Глава 19. Венгерская хвосторога",
+        "durationStr": "38:45",
+        "durationSec": 2325,
+        "streamUrl": "https://stat4.deti-online.com/s/TFfNPVYOl3bbujdBGJs88w/1796940000/audio/book/1/35/15170/glava-19-vengerskaya-hvostoroga.mp3"
+      },
+      {
+        "ch": 19,
+        "num": 20,
+        "title": "Глава 20. Первое задание",
+        "durationStr": "39:41",
+        "durationSec": 2381,
+        "streamUrl": "https://stat4.deti-online.com/s/J5SYyaIqcO_Od6l3Ijkwew/1796940000/audio/book/1/26/15171/glava-20-pervoe-zadanie.mp3"
+      },
+      {
+        "ch": 20,
+        "num": 21,
+        "title": "Глава 21. Фронт освобождения рабского труда",
+        "durationStr": "33:43",
+        "durationSec": 2023,
+        "streamUrl": "https://stat4.deti-online.com/s/3IWEh5aE2AkL_bJYW0VZWQ/1796940000/audio/book/4/06/15172/glava-21-front-osvobozhdeniya-rabskogo-truda.mp3"
+      },
+      {
+        "ch": 21,
+        "num": 22,
+        "title": "Глава 22. Неожиданная задача",
+        "durationStr": "30:07",
+        "durationSec": 1807,
+        "streamUrl": "https://stat4.deti-online.com/s/2NN3NqQDO9haZzgUqHscCA/1796940000/audio/book/3/0f/15173/glava-22-neozhidannaya-zadacha.mp3"
+      },
+      {
+        "ch": 22,
+        "num": 23,
+        "title": "Глава 23. Святочный бал",
+        "durationStr": "52:04",
+        "durationSec": 3124,
+        "streamUrl": "https://stat4.deti-online.com/s/pyAtyuiqyompcglTvLxtoA/1796940000/audio/book/1/a3/15174/glava-23-svyatochnyy-bal.mp3"
+      },
+      {
+        "ch": 23,
+        "num": 24,
+        "title": "Глава 24. Сенсация Риты Скитер",
+        "durationStr": "38:47",
+        "durationSec": 2327,
+        "streamUrl": "https://stat4.deti-online.com/s/EN5KBVWr7bnoWhjzDL6C1g/1796940000/audio/book/f/54/15175/glava-24-sensaciya-rity-skiter.mp3"
+      },
+      {
+        "ch": 24,
+        "num": 25,
+        "title": "Глава 25. Золотое яйцо и волшебный глаз",
+        "durationStr": "33:59",
+        "durationSec": 2039,
+        "streamUrl": "https://stat4.deti-online.com/s/c8I5jsu1vmEhWCSuuoLfsA/1796940000/audio/book/3/d7/15176/glava-25-zolotoe-yayco-i-volshebnyy-glaz.mp3"
+      },
+      {
+        "ch": 25,
+        "num": 26,
+        "title": "Глава 26. Второе задание",
+        "durationStr": "49:15",
+        "durationSec": 2955,
+        "streamUrl": "https://stat4.deti-online.com/s/3U1P3n6fOq9zE20UCY5TBQ/1796940000/audio/book/4/6c/15177/glava-26-vtoroe-zadanie.mp3"
+      },
+      {
+        "ch": 26,
+        "num": 27,
+        "title": "Глава 27. Возвращение бродяги",
+        "durationStr": "44:58",
+        "durationSec": 2698,
+        "streamUrl": "https://stat4.deti-online.com/s/Ab0Cw8M9vq-jPo_9TlbwZA/1796940000/audio/book/2/12/15178/glava-27-vozvraschenie-brodyagi.mp3"
+      },
+      {
+        "ch": 27,
+        "num": 28,
+        "title": "Глава 28. Мистер Крауч сходит с ума",
+        "durationStr": "50:50",
+        "durationSec": 3050,
+        "streamUrl": "https://stat4.deti-online.com/s/krLprtKVYMcUCHnDneeLgg/1796940000/audio/book/9/22/15179/glava-28-mister-krauch-shodit-s-uma.mp3"
+      },
+      {
+        "ch": 28,
+        "num": 29,
+        "title": "Глава 29. Вещий сон",
+        "durationStr": "27:24",
+        "durationSec": 1644,
+        "streamUrl": "https://stat4.deti-online.com/s/NITNgb608sTE5MDIwGehFQ/1796940000/audio/book/5/07/15180/glava-29-veschiy-son.mp3"
+      },
+      {
+        "ch": 29,
+        "num": 30,
+        "title": "Глава 30. Омут памяти",
+        "durationStr": "43:03",
+        "durationSec": 2583,
+        "streamUrl": "https://stat4.deti-online.com/s/-0YB83ZtrREntMdDKr6AKA/1796940000/audio/book/0/e8/15181/glava-30-omut-pamyati.mp3"
+      },
+      {
+        "ch": 30,
+        "num": 31,
+        "title": "Глава 31. Третье задание",
+        "durationStr": "52:46",
+        "durationSec": 3166,
+        "streamUrl": "https://stat4.deti-online.com/s/6Mhylt2WBJCd_5doM8pA4A/1796940000/audio/book/c/d9/15182/glava-31-trete-zadanie.mp3"
+      },
+      {
+        "ch": 31,
+        "num": 32,
+        "title": "Глава 32. Кость, плоть и кровь",
+        "durationStr": "12:37",
+        "durationSec": 757,
+        "streamUrl": "https://stat4.deti-online.com/s/6CLJGgWcpvF8GGwT5__IFw/1796940000/audio/book/c/d1/15183/glava-32-kost-plot-i-krov.mp3"
+      },
+      {
+        "ch": 32,
+        "num": 33,
+        "title": "Глава 33. Пожиратели смерти",
+        "durationStr": "33:24",
+        "durationSec": 2004,
+        "streamUrl": "https://stat4.deti-online.com/s/4gzQkQ5_IFLToC5yPK6U2A/1796940000/audio/book/1/26/15184/glava-33-pozhirateli-smerti.mp3"
+      },
+      {
+        "ch": 33,
+        "num": 34,
+        "title": "Глава 34. \"Приори инкантатем\"",
+        "durationStr": "19:41",
+        "durationSec": 1181,
+        "streamUrl": "https://stat4.deti-online.com/s/QqiGcQuU6MxMMrRQzFV7QQ/1796940000/audio/book/e/38/15185/glava-34-priori-inkantatem.mp3"
+      },
+      {
+        "ch": 34,
+        "num": 35,
+        "title": "Глава 35. Сыворотка правды",
+        "durationStr": "40:00",
+        "durationSec": 2400,
+        "streamUrl": "https://stat4.deti-online.com/s/f9I9-XUjl2lwVgyUkxKABQ/1796940000/audio/book/5/b3/15186/glava-35-syvorotka-pravdy.mp3"
+      },
+      {
+        "ch": 35,
+        "num": 36,
+        "title": "Глава 36. Пути расходятся",
+        "durationStr": "42:51",
+        "durationSec": 2571,
+        "streamUrl": "https://stat4.deti-online.com/s/qhjmocRn05n6UJ-99Mzjig/1796940000/audio/book/9/56/15187/glava-36-puti-rashodyatsya.mp3"
+      },
+      {
+        "ch": 36,
+        "num": 37,
+        "title": "Глава 37. Начало",
+        "durationStr": "33:13",
+        "durationSec": 1993,
+        "streamUrl": "https://stat4.deti-online.com/s/88tocEuE8K7lxaOsABswuA/1796940000/audio/book/8/a2/15188/glava-37-nachalo.mp3"
+      }
+    ]
+  },
+  "5": {
+    "bookId": 5,
+    "narrator": "Александр Клюквин",
+    "translator": "Росмэн",
+    "totalDuration": "29 ч 40 мин",
+    "selfHostedCdn": false,
+    "tracks": [
+      {
+        "ch": 0,
+        "num": 1,
+        "title": "Глава 1. Дадли досталось",
+        "durationStr": "39:34",
+        "durationSec": 2374,
+        "streamUrl": "https://stat4.deti-online.com/s/OUcmor3rt37gWuMes1fhcg/1796940000/audio/book/a/72/15189/glava-1-dadli-dostalos.mp3"
+      },
+      {
+        "ch": 1,
+        "num": 2,
+        "title": "Глава 2. Совы, совы...",
+        "durationStr": "43:18",
+        "durationSec": 2598,
+        "streamUrl": "https://stat4.deti-online.com/s/ZdeeQF-npSxlL-LebQWJDQ/1796940000/audio/book/b/32/15190/glava-2-sovy-sovy.mp3"
+      },
+      {
+        "ch": 2,
+        "num": 3,
+        "title": "Глава 3. Защитный отряд",
+        "durationStr": "36:27",
+        "durationSec": 2187,
+        "streamUrl": "https://stat4.deti-online.com/s/BQ-YaL3ZHRkLRlJoGaupqQ/1796940000/audio/book/c/71/15191/glava-3-zaschitnyy-otryad.mp3"
+      },
+      {
+        "ch": 3,
+        "num": 4,
+        "title": "Глава 4. Площадь Гриммо, 12",
+        "durationStr": "36:50",
+        "durationSec": 2210,
+        "streamUrl": "https://stat4.deti-online.com/s/_Wpfcgfr03dayP1_1dqvZg/1796940000/audio/book/1/82/15192/glava-4-ploschad-grimmo-12.mp3"
+      },
+      {
+        "ch": 4,
+        "num": 5,
+        "title": "Глава 5. Орден Феникса",
+        "durationStr": "37:48",
+        "durationSec": 2268,
+        "streamUrl": "https://stat4.deti-online.com/s/CDAEpH7Ocx5w11oFX8162A/1796940000/audio/book/2/5e/15193/glava-5-orden-feniksa.mp3"
+      },
+      {
+        "ch": 5,
+        "num": 6,
+        "title": "Глава 6. Благороднейшее и древнейшее семейство Блэков",
+        "durationStr": "48:01",
+        "durationSec": 2881,
+        "streamUrl": "https://stat4.deti-online.com/s/XeTLrvhpskZWBnrcNv19dA/1796940000/audio/book/3/b9/15194/glava-6-blagorodneyshee-i-drevneyshee-semeystvo-blekov.mp3"
+      },
+      {
+        "ch": 6,
+        "num": 7,
+        "title": "Глава 7. Министерство магии",
+        "durationStr": "32:07",
+        "durationSec": 1927,
+        "streamUrl": "https://stat4.deti-online.com/s/a90eF8UHEJmzg5UsNUn18g/1796940000/audio/book/5/9b/15195/glava-7-ministerstvo-magii.mp3"
+      },
+      {
+        "ch": 7,
+        "num": 8,
+        "title": "Глава 8. Слушание",
+        "durationStr": "30:26",
+        "durationSec": 1826,
+        "streamUrl": "https://stat4.deti-online.com/s/oyeSlZouJF92SdS3wMRzNQ/1796940000/audio/book/9/73/15196/glava-8-slushanie.mp3"
+      },
+      {
+        "ch": 8,
+        "num": 9,
+        "title": "Глава 9. Страхи миссис Уизли",
+        "durationStr": "56:04",
+        "durationSec": 3364,
+        "streamUrl": "https://stat4.deti-online.com/s/MfE57ZUoeeW3jsBpB6JFtw/1796940000/audio/book/c/de/15197/glava-9-strahi-missis-uizli.mp3"
+      },
+      {
+        "ch": 9,
+        "num": 10,
+        "title": "Глава 10. Полумна лавгуд",
+        "durationStr": "40:05",
+        "durationSec": 2405,
+        "streamUrl": "https://stat4.deti-online.com/s/rDE5gnARPOHIHDjUbVc1sA/1796940000/audio/book/d/8e/15198/glava-10-polumna-lavgud.mp3"
+      },
+      {
+        "ch": 10,
+        "num": 11,
+        "title": "Глава 11. Новая песня распределяющей шляпы",
+        "durationStr": "42:42",
+        "durationSec": 2562,
+        "streamUrl": "https://stat4.deti-online.com/s/nrVl058Qnjd1t40-ezfJjQ/1796940000/audio/book/2/19/15199/glava-11-novaya-pesnya-raspredelyayuschey-shlyapy.mp3"
+      },
+      {
+        "ch": 11,
+        "num": 12,
+        "title": "Глава 12. Профессор Амбридж",
+        "durationStr": "1:01:10",
+        "durationSec": 3670,
+        "streamUrl": "https://stat4.deti-online.com/s/IMwN2956EPR9jC2jkHDvPg/1796940000/audio/book/b/13/15200/glava-12-professor-ambridzh.mp3"
+      },
+      {
+        "ch": 12,
+        "num": 13,
+        "title": "Глава 13. Вечера у Долорес",
+        "durationStr": "1:01:14",
+        "durationSec": 3674,
+        "streamUrl": "https://stat4.deti-online.com/s/n4LypXjY0t_3Fgb_dSXTsQ/1796940000/audio/book/7/c7/15201/glava-13-vechera-u-dolores.mp3"
+      },
+      {
+        "ch": 13,
+        "num": 14,
+        "title": "Глава 14. Перси и бродяга",
+        "durationStr": "49:23",
+        "durationSec": 2963,
+        "streamUrl": "https://stat4.deti-online.com/s/sTEOMdH-60OWIxnSXoFBpQ/1796940000/audio/book/e/65/15202/glava-14-persi-i-brodyaga.mp3"
+      },
+      {
+        "ch": 14,
+        "num": 15,
+        "title": "Глава 15. Генеральный инспектор Хогвартса",
+        "durationStr": "45:48",
+        "durationSec": 2748,
+        "streamUrl": "https://stat4.deti-online.com/s/sTwlAjvIWHWRX4yr_Km_WA/1796940000/audio/book/6/14/15203/glava-15-generalnyy-inspektor-hogvartsa.mp3"
+      },
+      {
+        "ch": 15,
+        "num": 16,
+        "title": "Глава 16. В \"Кабаньей голове\"",
+        "durationStr": "45:48",
+        "durationSec": 2748,
+        "streamUrl": "https://stat4.deti-online.com/s/LQHmrRe-TYlaZtE6UjBoMQ/1796940000/audio/book/8/0e/15204/glava-16-v-kabaney-golove.mp3"
+      },
+      {
+        "ch": 16,
+        "num": 17,
+        "title": "Глава 17. Декрет об образовании №24",
+        "durationStr": "40:01",
+        "durationSec": 2401,
+        "streamUrl": "https://stat4.deti-online.com/s/4LLUe3O1rcW3I6bjoXV2Kw/1796940000/audio/book/5/ea/15205/glava-17-dekret-ob-obrazovanii-24.mp3"
+      },
+      {
+        "ch": 17,
+        "num": 18,
+        "title": "Глава 18. Отряд Дамблдора",
+        "durationStr": "41:38",
+        "durationSec": 2498,
+        "streamUrl": "https://stat4.deti-online.com/s/bSdzqfUMUmHwVIEWU0f3Sw/1796940000/audio/book/9/99/15206/glava-18-otryad-dambldora.mp3"
+      },
+      {
+        "ch": 18,
+        "num": 19,
+        "title": "Глава 19. Лев и змея",
+        "durationStr": "40:24",
+        "durationSec": 2424,
+        "streamUrl": "https://stat4.deti-online.com/s/wRqKxeStRuCcpLVoww6GNQ/1796940000/audio/book/b/5e/15207/glava-19-lev-i-zmeya.mp3"
+      },
+      {
+        "ch": 19,
+        "num": 20,
+        "title": "Глава 20. Рассказ Хагрида",
+        "durationStr": "42:48",
+        "durationSec": 2568,
+        "streamUrl": "https://stat4.deti-online.com/s/MkMZ45_n7TcS5zwSwsNekg/1796940000/audio/book/3/ce/15208/glava-20-rasskaz-hagrida.mp3"
+      },
+      {
+        "ch": 20,
+        "num": 21,
+        "title": "Глава 21. Глазами змеи",
+        "durationStr": "47:34",
+        "durationSec": 2854,
+        "streamUrl": "https://stat4.deti-online.com/s/MSL-iZm1SXT_ov6CFeia5w/1796940000/audio/book/6/0d/15209/glava-21-glazami-zmei.mp3"
+      },
+      {
+        "ch": 21,
+        "num": 22,
+        "title": "Глава 22. Больница святого Мунго",
+        "durationStr": "50:52",
+        "durationSec": 3052,
+        "streamUrl": "https://stat4.deti-online.com/s/5FJ4TbKRhLz5F1RGYAlktg/1796940000/audio/book/8/42/15210/glava-22-bolnica-svyatogo-mungo.mp3"
+      },
+      {
+        "ch": 22,
+        "num": 23,
+        "title": "Глава 23. Рождество в изоляторе",
+        "durationStr": "47:01",
+        "durationSec": 2821,
+        "streamUrl": "https://stat4.deti-online.com/s/rA0EWUchTzWZeW_taH4ogQ/1796940000/audio/book/3/6a/15211/glava-23-rozhdestvo-v-izolyatore.mp3"
+      },
+      {
+        "ch": 23,
+        "num": 24,
+        "title": "Глава 24. Окклюменция",
+        "durationStr": "49:02",
+        "durationSec": 2942,
+        "streamUrl": "https://stat4.deti-online.com/s/v71P_v5QhDe2bkWRks-sRQ/1796940000/audio/book/4/43/15212/glava-24-okklyumenciya.mp3"
+      },
+      {
+        "ch": 24,
+        "num": 25,
+        "title": "Глава 25. Жук на ниточке",
+        "durationStr": "52:43",
+        "durationSec": 3163,
+        "streamUrl": "https://stat4.deti-online.com/s/GcCWwNtb3E0vY3hidAywzw/1796940000/audio/book/0/5f/15213/glava-25-zhuk-na-nitochke.mp3"
+      },
+      {
+        "ch": 25,
+        "num": 26,
+        "title": "Глава 26. Новые неожиданности",
+        "durationStr": "59:48",
+        "durationSec": 3588,
+        "streamUrl": "https://stat4.deti-online.com/s/RB4rXAtfQ7Q2XkcoHW2Gcw/1796940000/audio/book/8/a2/15214/glava-26-novye-neozhidannosti.mp3"
+      },
+      {
+        "ch": 26,
+        "num": 27,
+        "title": "Глава 27. Кентавр и ябеда",
+        "durationStr": "55:13",
+        "durationSec": 3313,
+        "streamUrl": "https://stat4.deti-online.com/s/HTukOSy2iS19X1FOmEH4Yw/1796940000/audio/book/1/ef/15215/glava-27-kentavr-i-yabeda.mp3"
+      },
+      {
+        "ch": 27,
+        "num": 28,
+        "title": "Глава 28. Самое плохое воспоминание Снегга",
+        "durationStr": "58:14",
+        "durationSec": 3494,
+        "streamUrl": "https://stat4.deti-online.com/s/s7T72pOqUzOZyOXkyGPeXA/1796940000/audio/book/7/af/15216/glava-28-samoe-plohoe-vospominanie-snegga.mp3"
+      },
+      {
+        "ch": 28,
+        "num": 29,
+        "title": "Глава 29. Выбор профессии",
+        "durationStr": "54:02",
+        "durationSec": 3242,
+        "streamUrl": "https://stat4.deti-online.com/s/dVeGtQRDxiuZ4iF4lOw3Eg/1796940000/audio/book/7/c8/15217/glava-29-vybor-professii.mp3"
+      },
+      {
+        "ch": 29,
+        "num": 30,
+        "title": "Глава 30. Грохх",
+        "durationStr": "1:02:45",
+        "durationSec": 3765,
+        "streamUrl": "https://stat4.deti-online.com/s/OD4J5phG7cG7pn5ut9W7Pg/1796940000/audio/book/6/f3/15218/glava-30-grohh.mp3"
+      },
+      {
+        "ch": 30,
+        "num": 31,
+        "title": "Глава 31. Сов",
+        "durationStr": "59:22",
+        "durationSec": 3562,
+        "streamUrl": "https://stat4.deti-online.com/s/voaH9drmCXBi6ncAKvjVMw/1796940000/audio/book/0/9b/15219/glava-31-sov.mp3"
+      },
+      {
+        "ch": 31,
+        "num": 32,
+        "title": "Глава 32. Из огня да в полымя",
+        "durationStr": "44:30",
+        "durationSec": 2670,
+        "streamUrl": "https://stat4.deti-online.com/s/D1JH6TVRo1YBEUpZbb4esw/1796940000/audio/book/c/ce/15220/glava-32-iz-ognya-da-v-polymya.mp3"
+      },
+      {
+        "ch": 32,
+        "num": 33,
+        "title": "Глава 33. Потасовка и побег",
+        "durationStr": "27:04",
+        "durationSec": 1624,
+        "streamUrl": "https://stat4.deti-online.com/s/B-hh5yv87ydb2HgD9F5h3Q/1796940000/audio/book/5/7b/15221/glava-33-potasovka-i-pobeg.mp3"
+      },
+      {
+        "ch": 33,
+        "num": 34,
+        "title": "Глава 34. Отдел тайн",
+        "durationStr": "37:07",
+        "durationSec": 2227,
+        "streamUrl": "https://stat4.deti-online.com/s/h_-kSOIk1IZ6FGAC3THTbg/1796940000/audio/book/7/d4/15222/glava-34-otdel-tayn.mp3"
+      },
+      {
+        "ch": 34,
+        "num": 35,
+        "title": "Глава 35. По ту сторону занавеса",
+        "durationStr": "56:52",
+        "durationSec": 3412,
+        "streamUrl": "https://stat4.deti-online.com/s/ZoG50Ojj9TBxZmd4WK-mcg/1796940000/audio/book/8/53/15223/glava-35-po-tu-storonu-zanavesa.mp3"
+      },
+      {
+        "ch": 35,
+        "num": 36,
+        "title": "Глава 36. Единственный, кого он всегда боялся",
+        "durationStr": "28:45",
+        "durationSec": 1725,
+        "streamUrl": "https://stat4.deti-online.com/s/bd6VQAo1N8c2GnPrT14PhA/1796940000/audio/book/e/ba/15224/glava-36-edinstvennyy-kogo-on-vsegda-boyalsya.mp3"
+      },
+      {
+        "ch": 36,
+        "num": 37,
+        "title": "Глава 37. Утраченное пророчество",
+        "durationStr": "59:11",
+        "durationSec": 3551,
+        "streamUrl": "https://stat4.deti-online.com/s/SC6KW0bwL3OLZTbjhrivCw/1796940000/audio/book/7/c7/15225/glava-37-utrachennoe-prorochestvo.mp3"
+      },
+      {
+        "ch": 37,
+        "num": 38,
+        "title": "Глава 38. Вторая война начинается",
+        "durationStr": "52:18",
+        "durationSec": 3138,
+        "streamUrl": "https://stat4.deti-online.com/s/nMKr3goJV8bXFg5SyqpoJw/1796940000/audio/book/d/31/15226/glava-38-vtoraya-voyna-nachinaetsya.mp3"
+      }
+    ]
+  },
+  "6": {
+    "bookId": 6,
+    "narrator": "Александр Клюквин",
+    "translator": "Росмэн",
+    "totalDuration": "20 ч 04 мин",
+    "selfHostedCdn": false,
+    "tracks": [
+      {
+        "ch": 0,
+        "num": 1,
+        "title": "Глава 1. Другой министр",
+        "durationStr": "36:02",
+        "durationSec": 2162,
+        "streamUrl": "https://stat4.deti-online.com/s/ukvr05ZhiyE4UfHdF8dUMw/1796940000/audio/book/1/6d/15227/glava-1-drugoy-ministr.mp3"
+      },
+      {
+        "ch": 1,
+        "num": 2,
+        "title": "Глава 2. Паучий тупик",
+        "durationStr": "34:18",
+        "durationSec": 2058,
+        "streamUrl": "https://stat4.deti-online.com/s/JqJ7gm0xz9mRDvxy3HSM4g/1796940000/audio/book/4/28/15228/glava-2-pauchiy-tupik.mp3"
+      },
+      {
+        "ch": 2,
+        "num": 3,
+        "title": "Глава 3. Будет - не будет",
+        "durationStr": "33:42",
+        "durationSec": 2022,
+        "streamUrl": "https://stat4.deti-online.com/s/ti_R9ZrkJtZBOz5SV1qz0A/1796940000/audio/book/b/bd/15229/glava-3-budet-ne-budet.mp3"
+      },
+      {
+        "ch": 3,
+        "num": 4,
+        "title": "Глава 4. Гораций Слизнорт",
+        "durationStr": "46:01",
+        "durationSec": 2761,
+        "streamUrl": "https://stat4.deti-online.com/s/mD1KjaAiFzAyN4VD1lnkvQ/1796940000/audio/book/1/7d/15230/glava-4-goraciy-sliznort.mp3"
+      },
+      {
+        "ch": 4,
+        "num": 5,
+        "title": "Глава 5. Слишком много флегмы",
+        "durationStr": "42:42",
+        "durationSec": 2562,
+        "streamUrl": "https://stat4.deti-online.com/s/g5x8hG3lF39OY2_vTbKo_w/1796940000/audio/book/8/9b/15231/glava-5-slishkom-mnogo-flegmy.mp3"
+      },
+      {
+        "ch": 5,
+        "num": 6,
+        "title": "Глава 6. Зигзаг Малфоя",
+        "durationStr": "41:36",
+        "durationSec": 2496,
+        "streamUrl": "https://stat4.deti-online.com/s/lcRkoU7DL8UfVvhKnZE9JQ/1796940000/audio/book/6/6d/15232/glava-6-zigzag-malfoya.mp3"
+      },
+      {
+        "ch": 6,
+        "num": 7,
+        "title": "Глава 7. Клуб слизней",
+        "durationStr": "47:23",
+        "durationSec": 2843,
+        "streamUrl": "https://stat4.deti-online.com/s/el8YSdpzB6swq5DpMS8rpQ/1796940000/audio/book/8/7a/15233/glava-7-klub-slizney.mp3"
+      },
+      {
+        "ch": 7,
+        "num": 8,
+        "title": "Глава 8. Снегг торжествует",
+        "durationStr": "30:18",
+        "durationSec": 1818,
+        "streamUrl": "https://stat4.deti-online.com/s/yYy-zinLEKUPX6NDWesb0Q/1796940000/audio/book/3/dc/15234/glava-8-snegg-torzhestvuet.mp3"
+      },
+      {
+        "ch": 8,
+        "num": 9,
+        "title": "Глава 9. Принц-полукровка",
+        "durationStr": "35:35",
+        "durationSec": 2135,
+        "streamUrl": "https://stat4.deti-online.com/s/E8KnNI78G8cIZMi39nWk9g/1796940000/audio/book/8/d8/15235/glava-9-princ-polukrovka.mp3"
+      },
+      {
+        "ch": 9,
+        "num": 10,
+        "title": "Глава 10. Семейство Мраксов",
+        "durationStr": "44:48",
+        "durationSec": 2688,
+        "streamUrl": "https://stat4.deti-online.com/s/ba1QV73_WHaqEWjkuVk6EQ/1796940000/audio/book/0/cf/15236/glava-10-semeystvo-mraksov.mp3"
+      },
+      {
+        "ch": 10,
+        "num": 11,
+        "title": "Глава 11. Гермиона приходит на помощь",
+        "durationStr": "36:30",
+        "durationSec": 2190,
+        "streamUrl": "https://stat4.deti-online.com/s/rSWq0JdKa4UEj7YPeyf-6w/1796940000/audio/book/6/0e/15237/glava-11-germiona-prihodit-na-pomosch.mp3"
+      },
+      {
+        "ch": 11,
+        "num": 12,
+        "title": "Глава 12. Серебро и опалы",
+        "durationStr": "36:39",
+        "durationSec": 2199,
+        "streamUrl": "https://stat4.deti-online.com/s/qSfbUCX9iQzIznmJRxSN_w/1796940000/audio/book/e/33/15238/glava-12-serebro-i-opaly.mp3"
+      },
+      {
+        "ch": 12,
+        "num": 13,
+        "title": "Глава 13. Неизвестный Реддл",
+        "durationStr": "38:09",
+        "durationSec": 2289,
+        "streamUrl": "https://stat4.deti-online.com/s/l2s79JRSXTqlsAV_qmpz7Q/1796940000/audio/book/0/2c/15239/glava-13-neizvestnyy-reddl.mp3"
+      },
+      {
+        "ch": 13,
+        "num": 14,
+        "title": "Глава 14. \"Феликс Фелицис\"",
+        "durationStr": "44:14",
+        "durationSec": 2654,
+        "streamUrl": "https://stat4.deti-online.com/s/bifw6R7wH1tNlOEFDGNExg/1796940000/audio/book/0/c1/15240/glava-14-feliks-felicis.mp3"
+      },
+      {
+        "ch": 14,
+        "num": 15,
+        "title": "Глава 15. Непреложный обет",
+        "durationStr": "42:00",
+        "durationSec": 2520,
+        "streamUrl": "https://stat4.deti-online.com/s/HhlXwVM06zMtPtIos4e11g/1796940000/audio/book/a/31/15241/glava-15-neprelozhnyy-obet.mp3"
+      },
+      {
+        "ch": 15,
+        "num": 16,
+        "title": "Глава 16. Очень холодное Рождество",
+        "durationStr": "45:42",
+        "durationSec": 2742,
+        "streamUrl": "https://stat4.deti-online.com/s/ULyBrptEL9eLX9e5fCF7pw/1796940000/audio/book/3/72/15242/glava-16-ochen-holodnoe-rozhdestvo.mp3"
+      },
+      {
+        "ch": 16,
+        "num": 17,
+        "title": "Глава 17. Провалы в памяти",
+        "durationStr": "47:13",
+        "durationSec": 2833,
+        "streamUrl": "https://stat4.deti-online.com/s/b9z-iKaWhlrsET3FbSYpTg/1796940000/audio/book/2/e3/15243/glava-17-provaly-v-pamyati.mp3"
+      },
+      {
+        "ch": 17,
+        "num": 18,
+        "title": "Глава 18. Сюрпризы на День рождения",
+        "durationStr": "45:47",
+        "durationSec": 2747,
+        "streamUrl": "https://stat4.deti-online.com/s/fucLCVmd_G567ojGzm6v8g/1796940000/audio/book/4/c1/15244/glava-18-syurprizy-na-den-rozhdeniya.mp3"
+      },
+      {
+        "ch": 18,
+        "num": 19,
+        "title": "Глава 19. Эльфийская агентура",
+        "durationStr": "41:10",
+        "durationSec": 2470,
+        "streamUrl": "https://stat4.deti-online.com/s/ltJn3m2sr3tqW76ml76r2A/1796940000/audio/book/7/72/15245/glava-19-elfiyskaya-agentura.mp3"
+      },
+      {
+        "ch": 19,
+        "num": 20,
+        "title": "Глава 20. Ходатайство лорда Волан-де-Морта",
+        "durationStr": "48:51",
+        "durationSec": 2931,
+        "streamUrl": "https://stat4.deti-online.com/s/29-4PTH_YBFV5k-P_eKOFw/1796940000/audio/book/7/9e/15246/glava-20-hodataystvo-lorda-volan-de-morta.mp3"
+      },
+      {
+        "ch": 20,
+        "num": 21,
+        "title": "Глава 21. Непостижимая комната",
+        "durationStr": "38:26",
+        "durationSec": 2306,
+        "streamUrl": "https://stat4.deti-online.com/s/o5kh0ge9Hnlu29WTeyLIQQ/1796940000/audio/book/5/e8/15247/glava-21-nepostizhimaya-komnata.mp3"
+      },
+      {
+        "ch": 21,
+        "num": 22,
+        "title": "Глава 22. После похорон",
+        "durationStr": "41:01",
+        "durationSec": 2461,
+        "streamUrl": "https://stat4.deti-online.com/s/1YpZ5Gnxh8O0aeU0hiFWqg/1796940000/audio/book/7/d8/15248/glava-22-posle-pohoron.mp3"
+      },
+      {
+        "ch": 22,
+        "num": 23,
+        "title": "Глава 23. Крестражи",
+        "durationStr": "43:14",
+        "durationSec": 2594,
+        "streamUrl": "https://stat4.deti-online.com/s/NaNKzJLsOlPxDgkHSOTQEw/1796940000/audio/book/e/ef/15249/glava-23-krestrazhi.mp3"
+      },
+      {
+        "ch": 23,
+        "num": 24,
+        "title": "Глава 24. Сектумсемпра",
+        "durationStr": "40:19",
+        "durationSec": 2419,
+        "streamUrl": "https://stat4.deti-online.com/s/AQfCKC9bAIin_9m7n7hN1g/1796940000/audio/book/1/4b/15250/glava-24-sektumsempra.mp3"
+      },
+      {
+        "ch": 24,
+        "num": 25,
+        "title": "Глава 25. Подслушанная прорицательница",
+        "durationStr": "34:21",
+        "durationSec": 2061,
+        "streamUrl": "https://stat4.deti-online.com/s/TwM6VYyKCIk3AWlUvKil-Q/1796940000/audio/book/f/b5/15251/glava-25-podslushannaya-proricatelnica.mp3"
+      },
+      {
+        "ch": 25,
+        "num": 26,
+        "title": "Глава 26. Пещера",
+        "durationStr": "42:40",
+        "durationSec": 2560,
+        "streamUrl": "https://stat4.deti-online.com/s/dBWt8bg-RX-ZDRyyHvSW4w/1796940000/audio/book/0/90/15252/glava-26-peschera.mp3"
+      },
+      {
+        "ch": 26,
+        "num": 27,
+        "title": "Глава 27. Башня молний",
+        "durationStr": "32:27",
+        "durationSec": 1947,
+        "streamUrl": "https://stat4.deti-online.com/s/vaB-36ZnEziFYlHPYR1-jA/1796940000/audio/book/f/e3/15253/glava-27-bashnya-molniy.mp3"
+      },
+      {
+        "ch": 27,
+        "num": 28,
+        "title": "Глава 28. Бегство принца-полукровки",
+        "durationStr": "24:01",
+        "durationSec": 1441,
+        "streamUrl": "https://stat4.deti-online.com/s/m7T8hLZc6W5pER4JH2sdEw/1796940000/audio/book/3/75/15254/glava-28-begstvo-princa-polukrovki.mp3"
+      },
+      {
+        "ch": 28,
+        "num": 29,
+        "title": "Глава 29. Плач Феникса",
+        "durationStr": "40:19",
+        "durationSec": 2419,
+        "streamUrl": "https://stat4.deti-online.com/s/YJkylcNVWaxZUXkvkEXGTA/1796940000/audio/book/1/3d/15255/glava-29-plach-feniksa.mp3"
+      },
+      {
+        "ch": 29,
+        "num": 30,
+        "title": "Глава 30. Белая гробница",
+        "durationStr": "36:17",
+        "durationSec": 2177,
+        "streamUrl": "https://stat4.deti-online.com/s/XYJh2Az5dc5EB4jjNLrMbw/1796940000/audio/book/e/bd/15256/glava-30-belaya-grobnica.mp3"
+      }
+    ]
+  },
+  "7": {
+    "bookId": 7,
+    "narrator": "Александр Клюквин",
+    "translator": "Росмэн",
+    "totalDuration": "22 ч 20 мин",
+    "selfHostedCdn": false,
+    "tracks": [
+      {
+        "ch": 0,
+        "num": 1,
+        "title": "Глава 1. Возвышение тёмного лорда",
+        "durationStr": "25:01",
+        "durationSec": 1501,
+        "streamUrl": "https://stat4.deti-online.com/s/Ig3fG_YxmeEIhmkHaPatMA/1796940000/audio/book/b/20/15257/glava-1-vozvyshenie-temnogo-lorda.mp3"
+      },
+      {
+        "ch": 1,
+        "num": 2,
+        "title": "Глава 2. Памяти усопшего",
+        "durationStr": "29:44",
+        "durationSec": 1784,
+        "streamUrl": "https://stat4.deti-online.com/s/U8AUpD_c2PccestBVFUDbw/1796940000/audio/book/1/0d/15258/glava-2-pamyati-usopshego.mp3"
+      },
+      {
+        "ch": 2,
+        "num": 3,
+        "title": "Глава 3. Дурсли отъезжают",
+        "durationStr": "23:42",
+        "durationSec": 1422,
+        "streamUrl": "https://stat4.deti-online.com/s/FRBen0zGZmXDn2VCNdINwA/1796940000/audio/book/e/3d/15259/glava-3-dursli-otezzhayut.mp3"
+      },
+      {
+        "ch": 3,
+        "num": 4,
+        "title": "Глава 4. Семеро Поттеров",
+        "durationStr": "38:11",
+        "durationSec": 2291,
+        "streamUrl": "https://stat4.deti-online.com/s/SIwOENEoTMWyeTcJ4-g2hQ/1796940000/audio/book/4/e4/15260/glava-4-semero-potterov.mp3"
+      },
+      {
+        "ch": 4,
+        "num": 5,
+        "title": "Глава 5. Павший воин",
+        "durationStr": "44:24",
+        "durationSec": 2664,
+        "streamUrl": "https://stat4.deti-online.com/s/HEAZPtMIEgsnstv3W98Rmg/1796940000/audio/book/1/d7/15261/glava-5-pavshiy-voin.mp3"
+      },
+      {
+        "ch": 5,
+        "num": 6,
+        "title": "Глава 6. Упырь в пижаме",
+        "durationStr": "48:53",
+        "durationSec": 2933,
+        "streamUrl": "https://stat4.deti-online.com/s/Yc0GenPUVVbd6KlOgvowUA/1796940000/audio/book/1/9c/15262/glava-6-upyr-v-pizhame.mp3"
+      },
+      {
+        "ch": 6,
+        "num": 7,
+        "title": "Глава 7. Завещание Альбуса Дамблдора",
+        "durationStr": "45:50",
+        "durationSec": 2750,
+        "streamUrl": "https://stat4.deti-online.com/s/kEesxyjRcfkNUldg7UG0mw/1796940000/audio/book/c/01/15263/glava-7-zaveschanie-albusa-dambldora.mp3"
+      },
+      {
+        "ch": 7,
+        "num": 8,
+        "title": "Глава 8. Свадьба",
+        "durationStr": "46:27",
+        "durationSec": 2787,
+        "streamUrl": "https://stat4.deti-online.com/s/YiAW8HpClyiNabGl_oa5-Q/1796940000/audio/book/c/e7/15264/glava-8-svadba.mp3"
+      },
+      {
+        "ch": 8,
+        "num": 9,
+        "title": "Глава 9. Укрытие",
+        "durationStr": "29:02",
+        "durationSec": 1742,
+        "streamUrl": "https://stat4.deti-online.com/s/WnaLdqbEm9SFFEDEonfjBQ/1796940000/audio/book/9/87/15265/glava-9-ukrytie.mp3"
+      },
+      {
+        "ch": 9,
+        "num": 10,
+        "title": "Глава 10. Рассказ Кикимера",
+        "durationStr": "47:03",
+        "durationSec": 2823,
+        "streamUrl": "https://stat4.deti-online.com/s/ttTGbrJyiwi9dXho5ciAGA/1796940000/audio/book/2/f4/15266/glava-10-rasskaz-kikimera.mp3"
+      },
+      {
+        "ch": 10,
+        "num": 11,
+        "title": "Глава 11. Взятка",
+        "durationStr": "39:09",
+        "durationSec": 2349,
+        "streamUrl": "https://stat4.deti-online.com/s/7uqXlOCBL8UVuO22x77sSw/1796940000/audio/book/a/c4/15267/glava-11-vzyatka.mp3"
+      },
+      {
+        "ch": 11,
+        "num": 12,
+        "title": "Глава 12. Магия - сила",
+        "durationStr": "42:51",
+        "durationSec": 2571,
+        "streamUrl": "https://stat4.deti-online.com/s/6F-6VF8ihXKSr5P3NxkI9w/1796940000/audio/book/5/10/15268/glava-12-magiya-sila.mp3"
+      },
+      {
+        "ch": 12,
+        "num": 13,
+        "title": "Глава 13. Комиссия по учету магловских выродков",
+        "durationStr": "40:56",
+        "durationSec": 2456,
+        "streamUrl": "https://stat4.deti-online.com/s/FEGTDv0lSrpgQ4ZbHQSGaw/1796940000/audio/book/2/fc/15269/glava-13-komissiya-po-uchetu-maglovskih-vyrodkov.mp3"
+      },
+      {
+        "ch": 13,
+        "num": 14,
+        "title": "Глава 14. Вор",
+        "durationStr": "28:36",
+        "durationSec": 1716,
+        "streamUrl": "https://stat4.deti-online.com/s/diCPg7-pAvYvtDW9y3Jxeg/1796940000/audio/book/e/14/15270/glava-14-vor.mp3"
+      },
+      {
+        "ch": 14,
+        "num": 15,
+        "title": "Глава 15. Месть Гоблина",
+        "durationStr": "51:48",
+        "durationSec": 3108,
+        "streamUrl": "https://stat4.deti-online.com/s/18_ktUX1BqQyWtJztD6a_g/1796940000/audio/book/2/a1/15271/glava-15-mest-goblina.mp3"
+      },
+      {
+        "ch": 15,
+        "num": 16,
+        "title": "Глава 16. Годрикова впадина",
+        "durationStr": "32:44",
+        "durationSec": 1964,
+        "streamUrl": "https://stat4.deti-online.com/s/YuXNIaS4UwCDIeJA49R9_g/1796940000/audio/book/0/fc/15272/glava-16-godrikova-vpadina.mp3"
+      },
+      {
+        "ch": 16,
+        "num": 17,
+        "title": "Глава 17. Секрет Батильды",
+        "durationStr": "35:16",
+        "durationSec": 2116,
+        "streamUrl": "https://stat4.deti-online.com/s/D0SXarbMyKdnVMuww-c8tQ/1796940000/audio/book/2/e6/15273/glava-17-sekret-batildy.mp3"
+      },
+      {
+        "ch": 17,
+        "num": 18,
+        "title": "Глава 18. \"Жизнь и обманы Альбуса Дамблдора\"",
+        "durationStr": "22:16",
+        "durationSec": 1336,
+        "streamUrl": "https://stat4.deti-online.com/s/jdo0IxzEd9xEbq2yc2fX6Q/1796940000/audio/book/4/5d/15274/glava-18-zhizn-i-obmany-albusa-dambldora.mp3"
+      },
+      {
+        "ch": 18,
+        "num": 19,
+        "title": "Глава 19. Серебряная лань",
+        "durationStr": "40:54",
+        "durationSec": 2454,
+        "streamUrl": "https://stat4.deti-online.com/s/HjK7DktlJma37H0DvEWfwQ/1796940000/audio/book/7/83/15275/glava-19-serebryanaya-lan.mp3"
+      },
+      {
+        "ch": 19,
+        "num": 20,
+        "title": "Глава 20. Ксенофилиус Лавгуд",
+        "durationStr": "28:05",
+        "durationSec": 1685,
+        "streamUrl": "https://stat4.deti-online.com/s/9GFDAEPVS5qdyPt5eKLMCg/1796940000/audio/book/e/0a/15276/glava-20-ksenofilius-lavgud.mp3"
+      },
+      {
+        "ch": 20,
+        "num": 21,
+        "title": "Глава 21. Сказка о трёх братьях",
+        "durationStr": "29:42",
+        "durationSec": 1782,
+        "streamUrl": "https://stat4.deti-online.com/s/em45GcfmdQxajiUOh4Xv6A/1796940000/audio/book/9/71/15277/glava-21-skazka-o-treh-bratyah.mp3"
+      },
+      {
+        "ch": 21,
+        "num": 22,
+        "title": "Глава 22. Дары смерти",
+        "durationStr": "36:14",
+        "durationSec": 2174,
+        "streamUrl": "https://stat4.deti-online.com/s/naP5nN9AhMkccRoMFxAs3g/1796940000/audio/book/6/c4/15278/glava-22-dary-smerti.mp3"
+      },
+      {
+        "ch": 22,
+        "num": 23,
+        "title": "Глава 23. В поместье Малфоев",
+        "durationStr": "51:06",
+        "durationSec": 3066,
+        "streamUrl": "https://stat4.deti-online.com/s/bpmYEVD6xgnG1lUiwOywjg/1796940000/audio/book/0/83/15279/glava-23-v-pomeste-malfoev.mp3"
+      },
+      {
+        "ch": 23,
+        "num": 24,
+        "title": "Глава 24. Мастер волшебных палочек",
+        "durationStr": "44:33",
+        "durationSec": 2673,
+        "streamUrl": "https://stat4.deti-online.com/s/PmXez6RNgH806CPWU3Pr8Q/1796940000/audio/book/0/73/15280/glava-24-master-volshebnyh-palochek.mp3"
+      },
+      {
+        "ch": 24,
+        "num": 25,
+        "title": "Глава 25. Коттедж \"Ракушка\"",
+        "durationStr": "26:44",
+        "durationSec": 1604,
+        "streamUrl": "https://stat4.deti-online.com/s/5GfOlTytP08vZeorLCxl4w/1796940000/audio/book/e/77/15281/glava-25-kottedzh-rakushka.mp3"
+      },
+      {
+        "ch": 25,
+        "num": 26,
+        "title": "Глава 26. \"Гринготтс\"",
+        "durationStr": "40:26",
+        "durationSec": 2426,
+        "streamUrl": "https://stat4.deti-online.com/s/n-Arn9F74zOjbEZ1Uy2cTA/1796940000/audio/book/3/50/15282/glava-26-gringotts.mp3"
+      },
+      {
+        "ch": 26,
+        "num": 27,
+        "title": "Глава 27. Последний тайник",
+        "durationStr": "16:12",
+        "durationSec": 972,
+        "streamUrl": "https://stat4.deti-online.com/s/cgTRoV8wBzbxh1nnr20EYw/1796940000/audio/book/a/80/15283/glava-27-posledniy-taynik.mp3"
+      },
+      {
+        "ch": 27,
+        "num": 28,
+        "title": "Глава 28. Пропавшее зеркало",
+        "durationStr": "30:37",
+        "durationSec": 1837,
+        "streamUrl": "https://stat4.deti-online.com/s/AtuM6mabBvD2KX3yZqZ1yw/1796940000/audio/book/6/6a/15284/glava-28-propavshee-zerkalo.mp3"
+      },
+      {
+        "ch": 28,
+        "num": 29,
+        "title": "Глава 29. Исчезнувшая диадема",
+        "durationStr": "28:34",
+        "durationSec": 1714,
+        "streamUrl": "https://stat4.deti-online.com/s/EMoyCfzEgDrjMDTiCWBSSw/1796940000/audio/book/b/49/15285/glava-29-ischeznuvshaya-diadema.mp3"
+      },
+      {
+        "ch": 29,
+        "num": 30,
+        "title": "Глава 30. Северуса Снегга смещают с должности",
+        "durationStr": "32:52",
+        "durationSec": 1972,
+        "streamUrl": "https://stat4.deti-online.com/s/3bD9HFeN91ARr3sVTUG5fQ/1796940000/audio/book/8/65/15286/glava-30-severusa-snegga-smeschayut-s-dolzhnosti.mp3"
+      },
+      {
+        "ch": 30,
+        "num": 31,
+        "title": "Глава 31. Битва за Хогвартс",
+        "durationStr": "51:11",
+        "durationSec": 3071,
+        "streamUrl": "https://stat4.deti-online.com/s/n8IJ0Cv94hj7khNNBMaImw/1796940000/audio/book/d/9a/15287/glava-31-bitva-za-hogvarts.mp3"
+      },
+      {
+        "ch": 31,
+        "num": 32,
+        "title": "Глава 32. Бузинная палочка",
+        "durationStr": "34:20",
+        "durationSec": 2060,
+        "streamUrl": "https://stat4.deti-online.com/s/L4ZAXv5aDHRUV8vncNw_cg/1796940000/audio/book/a/75/15288/glava-32-buzinnaya-palochka.mp3"
+      },
+      {
+        "ch": 32,
+        "num": 33,
+        "title": "Глава 33. История принца",
+        "durationStr": "54:27",
+        "durationSec": 3267,
+        "streamUrl": "https://stat4.deti-online.com/s/aypxSRF7UTYUgaMUevEDFw/1796940000/audio/book/2/26/15289/glava-33-istoriya-princa.mp3"
+      },
+      {
+        "ch": 33,
+        "num": 34,
+        "title": "Глава 34. Снова в лесу",
+        "durationStr": "24:14",
+        "durationSec": 1454,
+        "streamUrl": "https://stat4.deti-online.com/s/CcmOP6vrKyu2edqjisjS-Q/1796940000/audio/book/1/fb/15290/glava-34-snova-v-lesu.mp3"
+      },
+      {
+        "ch": 34,
+        "num": 35,
+        "title": "Глава 35. Кингс-кросс",
+        "durationStr": "34:34",
+        "durationSec": 2074,
+        "streamUrl": "https://stat4.deti-online.com/s/ppndMoE_OaVmXFs9hdr1_g/1796940000/audio/book/f/a9/15291/glava-35-kings-kross.mp3"
+      },
+      {
+        "ch": 35,
+        "num": 36,
+        "title": "Глава 36. Изъян в плане",
+        "durationStr": "47:19",
+        "durationSec": 2839,
+        "streamUrl": "https://stat4.deti-online.com/s/nrgwWtIHpszl2co_313qIA/1796940000/audio/book/c/fc/15292/glava-36-izyan-v-plane.mp3"
+      },
+      {
+        "ch": 36,
+        "num": 37,
+        "title": "Девятнадцать лет спустя",
+        "durationStr": "10:53",
+        "durationSec": 653,
+        "streamUrl": "https://stat4.deti-online.com/s/4CXHJpwGC9cVxt3BVJW9aQ/1796940000/audio/book/a/24/15293/devyatnadcat-let-spustya.mp3"
+      }
+    ]
+  }
+}
