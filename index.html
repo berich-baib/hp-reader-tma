@@ -1,246 +1,367 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="parchment">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <title>Гарри Поттер • Библиотека и Аудиокнига Росмэн</title>
+  <title>Гарри Поттер • Apple Books & Аудиокнига Росмэн</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    :root, [data-theme="parchment"] {
-      --bg: #F4EFE4;
-      --bg-elev: #EBE3D3;
-      --bg-card: #FAF6EE;
-      --bg-glass: rgba(244, 239, 228, 0.92);
-      --text: #221B14;
-      --text-secondary: #5C4F40;
-      --text-muted: #877765;
-      --accent: #8B2318;
-      --accent-soft: rgba(139, 35, 24, 0.11);
-      --accent-text: #FFFFFF;
-      --gold: #B38422;
-      --gold-soft: rgba(179, 132, 34, 0.14);
-      --border: rgba(56, 40, 20, 0.12);
-      --shadow: 0 8px 24px rgba(34, 27, 20, 0.08);
-      --reader-font: Georgia, "Iowan Old Style", "Charter", "Times New Roman", serif;
-      --reader-size: 18px;
-      --reader-lh: 1.68;
-      --reader-align: justify;
-    }
+    :root,
     [data-theme="light"] {
-      --bg: #F7F7F5;
-      --bg-elev: #EEEEEC;
+      --bg: #F5F5F7;
+      --bg-elevated: #FFFFFF;
       --bg-card: #FFFFFF;
-      --bg-glass: rgba(247, 247, 245, 0.92);
-      --text: #161618;
-      --text-secondary: #52525B;
-      --text-muted: #787882;
-      --accent: #7F1D1D;
-      --accent-soft: rgba(127, 29, 29, 0.09);
-      --accent-text: #FFFFFF;
-      --gold: #A16207;
-      --gold-soft: rgba(161, 98, 7, 0.12);
-      --border: rgba(0, 0, 0, 0.09);
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      --bg-glass: rgba(245, 245, 247, 0.84);
+      --bg-pill-glass: rgba(252, 252, 254, 0.88);
+      --reader-bg: #FBFBFD;
+      --text: #1D1D1F;
+      --text-secondary: #424245;
+      --text-muted: #86868B;
+      --accent: #0071E3;
+      --accent-hover: #0077ED;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+      --accent-border: rgba(0, 113, 227, 0.24);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.13);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03);
+      --shadow-float: 0 18px 44px rgba(0, 0, 0, 0.16), 0 0 0 0.5px rgba(0, 0, 0, 0.10);
+      --spine-color: #D2D2D7;
+      --book-shadow: -3px 0 0 var(--spine-color), 0 10px 24px rgba(0, 0, 0, 0.18);
+      --seg-bg: rgba(118, 118, 128, 0.12);
+      --seg-thumb: #FFFFFF;
+      --play-pill-bg: #1D1D1F;
+      --play-pill-text: #FFFFFF;
+      --highlight: rgba(0, 113, 227, 0.08);
+      --gold: #0071E3;
+      --gold-soft: rgba(0, 113, 227, 0.10);
     }
+
+    [data-theme="parchment"] {
+      --bg: #F2ECE1;
+      --bg-elevated: #FAF6EE;
+      --bg-card: #FAF6EE;
+      --bg-glass: rgba(242, 236, 225, 0.86);
+      --bg-pill-glass: rgba(250, 246, 238, 0.90);
+      --reader-bg: #FBF8F1;
+      --text: #241E16;
+      --text-secondary: #4A4031;
+      --text-muted: #847764;
+      --accent: #0071E3;
+      --accent-hover: #0077ED;
+      --accent-soft: rgba(0, 113, 227, 0.11);
+      --accent-border: rgba(0, 113, 227, 0.26);
+      --border: rgba(36, 30, 22, 0.09);
+      --border-strong: rgba(36, 30, 22, 0.15);
+      --shadow: 0 8px 26px rgba(36, 30, 22, 0.07);
+      --shadow-float: 0 18px 44px rgba(36, 30, 22, 0.20), 0 0 0 0.5px rgba(36, 30, 22, 0.12);
+      --spine-color: #CFC5B4;
+      --book-shadow: -3px 0 0 var(--spine-color), 0 10px 24px rgba(36, 30, 22, 0.20);
+      --seg-bg: rgba(118, 110, 96, 0.14);
+      --seg-thumb: #FAF6EE;
+      --play-pill-bg: #241E16;
+      --play-pill-text: #FAF6EE;
+      --highlight: rgba(0, 113, 227, 0.09);
+      --gold: #0071E3;
+      --gold-soft: rgba(0, 113, 227, 0.11);
+    }
+
     [data-theme="night"] {
-      --bg: #0F141F;
-      --bg-elev: #161D2C;
-      --bg-card: #192233;
-      --bg-glass: rgba(15, 20, 31, 0.92);
-      --text: #DCE3F2;
-      --text-secondary: #9AA6C2;
-      --text-muted: #6C7894;
-      --accent: #DFB55B;
-      --accent-soft: rgba(223, 181, 91, 0.14);
-      --accent-text: #121620;
-      --gold: #DFB55B;
-      --gold-soft: rgba(223, 181, 91, 0.16);
-      --border: rgba(220, 227, 242, 0.11);
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --bg: #121214;
+      --bg-elevated: #1C1C1E;
+      --bg-card: #1C1C1E;
+      --bg-glass: rgba(28, 28, 30, 0.84);
+      --bg-pill-glass: rgba(34, 34, 38, 0.88);
+      --reader-bg: #151517;
+      --text: #F5F5F7;
+      --text-secondary: #C7C7CC;
+      --text-muted: #8E8E93;
+      --accent: #0A84FF;
+      --accent-hover: #409CFF;
+      --accent-soft: rgba(10, 132, 255, 0.16);
+      --accent-border: rgba(10, 132, 255, 0.34);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-float: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+      --spine-color: #2C2C2E;
+      --book-shadow: -3px 0 0 var(--spine-color), 0 10px 26px rgba(0, 0, 0, 0.55);
+      --seg-bg: rgba(118, 118, 128, 0.24);
+      --seg-thumb: #3A3A3C;
+      --play-pill-bg: #F5F5F7;
+      --play-pill-text: #121214;
+      --highlight: rgba(10, 132, 255, 0.14);
+      --gold: #0A84FF;
+      --gold-soft: rgba(10, 132, 255, 0.16);
     }
+
     [data-theme="oled"] {
-      --bg: #050507;
-      --bg-elev: #101014;
-      --bg-card: #131318;
-      --bg-glass: rgba(5, 5, 7, 0.94);
-      --text: #CECED6;
-      --text-secondary: #8A8A96;
-      --text-muted: #5E5E6A;
-      --accent: #D6A94E;
-      --accent-soft: rgba(214, 169, 78, 0.15);
-      --accent-text: #0A0A0C;
-      --gold: #D6A94E;
-      --gold-soft: rgba(214, 169, 78, 0.16);
+      --bg: #000000;
+      --bg-elevated: #111113;
+      --bg-card: #111113;
+      --bg-glass: rgba(14, 14, 16, 0.86);
+      --bg-pill-glass: rgba(22, 22, 25, 0.90);
+      --reader-bg: #000000;
+      --text: #E5E5EA;
+      --text-secondary: #AEAEB2;
+      --text-muted: #7C7C80;
+      --accent: #0A84FF;
+      --accent-hover: #409CFF;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+      --accent-border: rgba(10, 132, 255, 0.36);
       --border: rgba(255, 255, 255, 0.10);
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+      --shadow-float: 0 22px 54px rgba(0, 0, 0, 0.85), 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+      --spine-color: #242426;
+      --book-shadow: -3px 0 0 var(--spine-color), 0 10px 28px rgba(0, 0, 0, 0.75);
+      --seg-bg: rgba(118, 118, 128, 0.24);
+      --seg-thumb: #2C2C2E;
+      --play-pill-bg: #F5F5F7;
+      --play-pill-text: #000000;
+      --highlight: rgba(10, 132, 255, 0.15);
+      --gold: #0A84FF;
+      --gold-soft: rgba(10, 132, 255, 0.18);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --reader-font: "New York", "Iowan Old Style", "Charter", Georgia, "Times New Roman", serif;
+      --reader-size: 18px;
+      --reader-lh: 1.65;
+      --reader-align: left;
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
     html, body {
-      margin: 0; padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Inter", sans-serif;
       min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
       overflow-x: hidden;
-    }
-    body.has-audio-dock {
-      padding-bottom: 138px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Top Header */
+    body.has-audio-dock {
+      padding-bottom: calc(158px + var(--safe-bottom));
+    }
+
+    /* ================= APPLE BOOKS HEADER ================= */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
       background: var(--bg-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border-bottom: 0.5px solid var(--border);
+      padding: 12px 18px 12px;
+    }
+    .app-header.hidden {
+      display: none !important;
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
     }
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .brand-crest {
-      width: 36px; height: 36px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex; align-items: center; justify-content: center;
-      font-family: Georgia, serif;
+    .brand-eyebrow {
+      font-size: 11px;
       font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.5px;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    .brand-titles { min-width: 0; }
-    .brand-title {
-      font-family: Georgia, "Charter", serif;
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.2;
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-sub {
-      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--text-muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+      gap: 8px;
     }
     .icon-btn {
       background: var(--bg-card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      height: 36px;
-      padding: 0 11px;
+      border: 0.5px solid var(--border-strong);
+      color: var(--accent);
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 980px;
+      font-size: 13px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      font-size: 13px;
-      font-weight: 600;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
       transition: transform 0.12s ease, background 0.15s ease;
     }
-    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
     .icon-btn.active {
       background: var(--accent);
-      color: var(--accent-text);
+      color: #FFFFFF;
       border-color: var(--accent);
     }
+    .badge-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 980px;
+    }
+    .header-large-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.032em;
+      line-height: 1.06;
+      color: var(--text);
+    }
+    /* iOS Segmented Pill */
+    .ios-segmented {
+      background: var(--seg-bg);
+      border-radius: 10px;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .ios-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ios-seg-btn.active {
+      background: var(--seg-thumb);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.09), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+    }
 
-    /* Container */
+    /* ================= LIBRARY VIEW (APPLE BOOKS) ================= */
     .library-view {
       max-width: 720px;
       margin: 0 auto;
-      padding: 16px 14px 48px;
+      padding: 16px 18px 44px;
+    }
+    .library-view.hidden {
+      display: none !important;
     }
 
-    /* Continue Reading Banner */
-    .continue-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--accent);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
+    .ios-section-header {
       display: flex;
-      gap: 14px;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 6px 2px 10px;
     }
-    .continue-cover {
-      width: 60px;
-      height: 90px;
-      border-radius: 8px;
-      object-fit: cover;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
-      flex-shrink: 0;
+    .ios-section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      color: var(--text);
+    }
+    .ios-section-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      background: none;
+      border: none;
       cursor: pointer;
     }
-    .continue-info { flex: 1; min-width: 0; }
+
+    /* Hero Continue Reading Card */
+    .continue-card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 0.5px solid var(--border);
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .continue-cover {
+      width: 92px;
+      height: 138px;
+      border-radius: 5px 10px 10px 5px;
+      object-fit: cover;
+      box-shadow: var(--book-shadow);
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .continue-cover:active {
+      transform: scale(0.97);
+    }
+    .continue-info {
+      flex: 1;
+      min-width: 0;
+    }
     .continue-eyebrow {
       font-size: 11px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
       color: var(--accent);
-      margin-bottom: 3px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
     }
     .continue-book {
-      font-family: Georgia, serif;
-      font-size: 16px;
+      font-size: 19px;
       font-weight: 700;
-      margin: 0 0 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: -0.022em;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 4px;
       cursor: pointer;
     }
     .continue-chapter {
       font-size: 13px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
+      margin-bottom: 12px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-bottom: 8px;
     }
+
+    /* Apple Slim Progress Bar */
     .progress-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
     .progress-track {
       flex: 1;
-      height: 5px;
-      background: var(--bg-elev);
+      height: 4px;
+      background: var(--seg-bg);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -248,59 +369,133 @@
       height: 100%;
       background: var(--accent);
       border-radius: 99px;
-      transition: width 0.25s ease;
+      transition: width 0.3s ease;
     }
     .progress-label {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 500;
       color: var(--text-muted);
-      flex-shrink: 0;
+      white-space: nowrap;
     }
 
-    /* Section Header */
-    .shelf-header {
+    /* Apple Books 3D Shelf Showcase */
+    .apple-shelf-wrap {
+      margin-bottom: 26px;
+    }
+    .apple-shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 14px;
+    }
+    @media (max-width: 520px) {
+      .apple-shelf-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px 12px;
+      }
+    }
+    .shelf-book-item {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin: 4px 2px 12px;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
     }
-    .shelf-title {
-      font-family: Georgia, serif;
-      font-size: 18px;
+    .shelf-cover-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 5px 10px 10px 5px;
+      overflow: hidden;
+      box-shadow: var(--book-shadow);
+      background: var(--bg-elevated);
+      transition: transform 0.18s ease;
+    }
+    .shelf-cover-box:active {
+      transform: scale(0.96);
+    }
+    .shelf-cover-box::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 10px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.28) 0%, rgba(0,0,0,0.12) 45%, rgba(255,255,255,0.12) 75%, transparent 100%);
+      pointer-events: none;
+    }
+    .shelf-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shelf-audio-pill {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(29, 29, 31, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-size: 10px;
       font-weight: 700;
-      margin: 0;
+      padding: 3px 7px;
+      border-radius: 980px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
-    .shelf-meta {
-      font-size: 12px;
+    .shelf-book-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      line-height: 1.22;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .shelf-book-sub {
+      font-size: 11px;
       color: var(--text-muted);
+      font-weight: 500;
     }
 
-    /* Books List */
+    /* Detailed Book Cards List */
     .books-grid {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
     .book-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      gap: 14px;
+      border-radius: 22px;
+      padding: 16px;
       box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      border: 0.5px solid var(--border);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
     }
     .book-cover-wrap {
       position: relative;
-      width: 84px;
-      height: 128px;
-      flex-shrink: 0;
-      border-radius: 9px;
+      width: 90px;
+      height: 136px;
+      border-radius: 5px 10px 10px 5px;
       overflow: hidden;
-      box-shadow: 0 5px 14px rgba(0,0,0,0.22);
-      background: var(--bg-elev);
+      box-shadow: var(--book-shadow);
+      flex-shrink: 0;
       cursor: pointer;
+    }
+    .book-cover-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 9px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.28) 0%, rgba(0,0,0,0.12) 48%, transparent 100%);
+      pointer-events: none;
     }
     .book-cover {
       width: 100%;
@@ -311,27 +506,15 @@
     .book-roman-badge {
       position: absolute;
       top: 6px;
-      left: 6px;
-      background: rgba(15, 15, 20, 0.78);
-      color: #F5D78E;
-      font-family: Georgia, serif;
-      font-size: 11px;
+      left: 8px;
+      background: rgba(29, 29, 31, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 10px;
       font-weight: 700;
       padding: 2px 6px;
-      border-radius: 5px;
-      backdrop-filter: blur(4px);
-    }
-    .book-audio-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--gold-soft);
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
       border-radius: 6px;
-      margin-bottom: 5px;
     }
     .book-body {
       flex: 1;
@@ -339,352 +522,421 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 8px;
     }
     .book-top-meta {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       color: var(--text-muted);
-      letter-spacing: 0.3px;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .book-title {
-      font-family: Georgia, serif;
-      font-size: 16px;
+      font-size: 17.5px;
       font-weight: 700;
-      line-height: 1.25;
-      margin: 0 0 5px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.22;
+      margin-bottom: 4px;
       cursor: pointer;
+    }
+    .book-audio-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 6px;
     }
     .book-desc {
       font-size: 12.5px;
+      line-height: 1.44;
       color: var(--text-secondary);
-      line-height: 1.4;
-      margin: 0 0 8px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      margin-bottom: 4px;
     }
+
+    /* Apple Pill Buttons */
     .book-actions {
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
+      gap: 8px;
+      align-items: center;
     }
     .btn-primary {
       background: var(--accent);
-      color: var(--accent-text);
+      color: #FFFFFF;
       border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12.5px;
+      border-radius: 980px;
+      padding: 8px 16px;
+      font-size: 13px;
       font-weight: 600;
+      letter-spacing: -0.01em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: opacity 0.15s ease, transform 0.1s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
-    .btn-primary:active { transform: scale(0.96); }
+    .btn-primary:active {
+      transform: scale(0.96);
+      background: var(--accent-hover);
+    }
     .btn-audio {
-      background: var(--gold-soft);
-      color: var(--text);
-      border: 1px solid var(--gold);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 12.5px;
-      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      border-radius: 980px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      transition: transform 0.12s ease;
     }
-    .btn-audio:active { transform: scale(0.96); }
+    .btn-audio:active {
+      transform: scale(0.96);
+    }
     .btn-secondary {
-      background: var(--bg-elev);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 12px;
+      background: var(--seg-bg);
+      color: var(--text-secondary);
+      border: none;
+      border-radius: 980px;
+      padding: 8px 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      transition: transform 0.12s ease;
     }
-    .btn-secondary:active { transform: scale(0.96); }
-
-    /* Reader View */
-    .reader-view {
-      display: none;
-      min-height: 100vh;
-      padding-bottom: 84px;
+    .btn-secondary:active {
+      transform: scale(0.96);
     }
-    .reader-view.active { display: block; }
-    .library-view.hidden { display: none; }
-    .app-header.hidden { display: none; }
 
-    /* Top Reading Progress Bar */
+    /* ================= APPLE BOOKS READER VIEW ================= */
     .reading-progress-bar {
       position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 3px;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
       background: transparent;
-      z-index: 60;
+      z-index: 90;
     }
     .reading-progress-fill {
       height: 100%;
       width: 0%;
       background: var(--accent);
-      transition: width 0.1s linear;
+      transition: width 0.15s ease;
     }
 
-    /* Reader Sticky Topbar */
+    .reader-view {
+      display: none;
+      min-height: 100vh;
+      background: var(--reader-bg);
+    }
+    .reader-view.active {
+      display: block;
+    }
+
     .reader-topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 45;
       background: var(--bg-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      transition: transform 0.22s ease;
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border-bottom: 0.5px solid var(--border);
+      padding: 8px 14px;
+      transition: transform 0.25s ease;
     }
     .reader-topbar.autohide {
       transform: translateY(-105%);
     }
-    .reader-nav-title {
+    .reader-topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .back-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .back-btn::before {
+      content: "‹";
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 400;
+      margin-right: 2px;
+    }
+    .reader-book-info {
       flex: 1;
       min-width: 0;
       text-align: center;
       cursor: pointer;
+      padding: 2px 6px;
     }
     .reader-book-name {
       font-size: 11px;
-      color: var(--text-muted);
       font-weight: 600;
+      color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .reader-ch-name {
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .reader-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .reader-tools .icon-btn {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0 7px;
+      height: 32px;
+      font-size: 14px;
+      color: var(--accent);
+    }
+    .reader-tools .icon-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
 
-    /* Reader Article */
     .reader-container {
-      max-width: 660px;
+      max-width: 650px;
       margin: 0 auto;
-      padding: 22px 18px 36px;
+      padding: 28px 22px 60px;
     }
     .chapter-header {
       text-align: center;
-      margin: 6px 0 24px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 0.5px solid var(--border);
     }
     .chapter-eyebrow {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--accent);
+      color: var(--text-muted);
       margin-bottom: 8px;
     }
     .chapter-title {
-      font-family: Georgia, "Charter", serif;
-      font-size: 22px;
+      font-family: "New York", "Iowan Old Style", Georgia, serif;
+      font-size: 26px;
       font-weight: 700;
-      line-height: 1.28;
-      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      color: var(--text);
+      margin-bottom: 10px;
     }
     .chapter-meta {
       font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      font-weight: 500;
     }
-    /* Chapter Audio Banner Card */
+
+    /* Chapter Inline Apple Music Pill Card */
     .chapter-audio-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold);
-      border-radius: 14px;
-      padding: 10px 13px;
+      margin-top: 16px;
+      background: var(--bg);
+      border: 0.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       text-align: left;
-      box-shadow: var(--shadow);
-      max-width: 500px;
-      margin: 0 auto;
     }
-    .chapter-audio-info {
-      min-width: 0;
-      flex: 1;
-    }
-    .chapter-audio-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
+    .chapter-audio-left {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 11px;
+      min-width: 0;
     }
-    .chapter-audio-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .chapter-audio-play-btn {
-      background: var(--accent);
-      color: var(--accent-text);
-      border: none;
+    .chapter-audio-icon {
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      font-size: 17px;
       flex-shrink: 0;
     }
-    .chapter-audio-play-btn:active { transform: scale(0.96); }
+    .chapter-audio-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .chapter-audio-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chapter-audio-play {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 980px;
+      padding: 7px 15px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
 
+    /* Apple Books Prose */
     .reader-content {
       font-family: var(--reader-font);
       font-size: var(--reader-size);
       line-height: var(--reader-lh);
       text-align: var(--reader-align);
-      hyphens: auto;
-      -webkit-hyphens: auto;
-      word-wrap: break-word;
+      color: var(--text);
     }
     .reader-content p {
-      margin: 0 0 0.7em 0;
+      margin-bottom: 1.05em;
       text-indent: 1.35em;
-      border-radius: 6px;
-      transition: background-color 0.35s ease;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
     }
     .reader-content p.first-para {
       text-indent: 0;
     }
     .reader-content p.first-para::first-letter {
-      font-family: Georgia, serif;
       font-size: 2.5em;
       font-weight: 700;
       float: left;
-      line-height: 0.85;
-      margin: 0.06em 0.12em 0 0;
-      color: var(--accent);
-    }
-    .reader-content p.highlight-flash {
-      background-color: var(--accent-soft);
-      padding: 4px 6px;
-      margin-left: -6px;
-      margin-right: -6px;
-    }
-    .reader-content p.audio-active-para {
-      background-color: var(--gold-soft);
-      box-shadow: -3px 0 0 var(--gold);
-      padding-left: 6px;
-      margin-left: -6px;
+      line-height: 0.88;
+      padding-right: 8px;
+      padding-top: 3px;
+      color: var(--text);
     }
     .scene-break {
       text-align: center;
-      color: var(--gold);
-      letter-spacing: 6px;
-      margin: 1.4em 0;
-      font-size: 14px;
-      user-select: none;
+      color: var(--text-muted);
+      letter-spacing: 0.35em;
+      margin: 1.8em 0;
+      font-size: 12px;
+    }
+    .reader-content p.audio-active-para {
+      background: var(--highlight);
+      border-radius: 10px;
+      padding: 7px 11px;
+      margin-left: -11px;
+      margin-right: -11px;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .highlight-flash {
+      background: var(--accent-soft) !important;
+      border-radius: 8px;
     }
 
-    /* Chapter Footer Navigation */
-    .chapter-footer {
-      max-width: 660px;
-      margin: 16px auto 0;
-      padding: 20px 18px 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .chapter-nav-grid {
+    /* Reader Chapter Footer Navigation */
+    .chapter-nav {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 0.5px solid var(--border);
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
     }
     .nav-card-btn {
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border: 0.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 13px 14px;
       text-align: left;
       cursor: pointer;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease;
     }
     .nav-card-btn.next {
       text-align: right;
-      border-color: var(--accent);
-      background: var(--accent-soft);
     }
     .nav-card-btn:disabled {
       opacity: 0.4;
-      pointer-events: none;
+      cursor: default;
     }
-    .nav-card-dir {
+    .nav-card-btn:not(:disabled):active {
+      transform: scale(0.98);
+    }
+    .nav-dir {
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      font-weight: 600;
       color: var(--accent);
+      margin-bottom: 3px;
     }
-    .nav-card-title {
+    .nav-ch-title {
       font-size: 13px;
       font-weight: 600;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Sticky Bottom Audiobook Player Dock */
+    /* ================= APPLE MUSIC FLOATING CAPSULE PLAYER ================= */
     .audio-dock {
       position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 75;
-      background: var(--bg-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1.5px solid var(--gold);
-      box-shadow: 0 -6px 26px rgba(0, 0, 0, 0.22);
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-      transform: translateY(110%);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      left: 12px;
+      right: 12px;
+      bottom: calc(10px + var(--safe-bottom));
+      max-width: 660px;
+      margin: 0 auto;
+      background: var(--bg-pill-glass);
+      backdrop-filter: saturate(195%) blur(28px);
+      -webkit-backdrop-filter: saturate(195%) blur(28px);
+      border-radius: 24px;
+      box-shadow: var(--shadow-float);
+      z-index: 60;
+      display: none;
     }
     .audio-dock.visible {
-      transform: translateY(0);
+      display: block;
     }
     .audio-dock-inner {
-      max-width: 680px;
-      margin: 0 auto;
+      padding: 12px 15px 13px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
     .audio-top-row {
       display: flex;
@@ -692,38 +944,39 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .audio-track-meta {
+    .audio-track-info {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
       flex: 1;
       cursor: pointer;
     }
     .audio-mini-cover {
-      width: 34px;
-      height: 48px;
-      border-radius: 6px;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
       object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
     }
-    .audio-titles {
+    .audio-meta-text {
       min-width: 0;
       flex: 1;
     }
-    .audio-book-line {
-      font-size: 11px;
+    .audio-ch-line {
+      font-size: 13.5px;
       font-weight: 700;
-      color: var(--gold);
+      letter-spacing: -0.015em;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .audio-ch-line {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
+    .audio-book-line {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -735,277 +988,227 @@
       flex-shrink: 0;
     }
     .audio-pill-btn {
-      background: var(--bg-card);
+      background: var(--seg-bg);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 11.5px;
-      font-weight: 700;
+      border: none;
+      border-radius: 980px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .audio-pill-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .audio-close-btn {
+      background: var(--seg-bg);
+      color: var(--text-muted);
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
     }
-    .audio-pill-btn.active {
-      background: var(--gold-soft);
-      color: var(--gold);
-      border-color: var(--gold);
-    }
-    .audio-seek-row {
+
+    .audio-scrub-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
-    .audio-time-lbl {
+    .audio-time {
       font-size: 11px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--text-muted);
-      min-width: 38px;
+      min-width: 36px;
     }
-    .audio-time-lbl.right { text-align: right; }
+    .audio-time.right {
+      text-align: right;
+    }
     .audio-range {
       flex: 1;
       -webkit-appearance: none;
       appearance: none;
-      height: 5px;
+      height: 4px;
+      background: var(--seg-bg);
       border-radius: 99px;
-      background: var(--bg-elev);
       outline: none;
-      cursor: pointer;
     }
     .audio-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg-card);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      background: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      cursor: pointer;
     }
+
     .audio-controls-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-    }
-    .audio-transport {
-      display: flex;
-      align-items: center;
       gap: 8px;
     }
     .audio-ctrl-btn {
-      background: var(--bg-card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      height: 34px;
-      padding: 0 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .audio-ctrl-btn:active { transform: scale(0.94); }
-    .audio-main-play {
-      background: var(--accent);
-      color: var(--accent-text);
+      background: transparent;
       border: none;
-      border-radius: 12px;
-      height: 38px;
-      padding: 0 18px;
-      font-size: 13.5px;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 980px;
+      cursor: pointer;
+    }
+    .audio-ctrl-btn:active {
+      background: var(--seg-bg);
+    }
+    .audio-play-main {
+      background: var(--play-pill-bg);
+      color: var(--play-pill-text);
+      border: none;
+      border-radius: 980px;
+      padding: 7px 20px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+      min-width: 116px;
+      transition: transform 0.12s ease;
     }
-    .audio-main-play:active { transform: scale(0.95); }
+    .audio-play-main:active {
+      transform: scale(0.96);
+    }
 
-    /* Modals & Bottom Sheets */
-    .backdrop {
+    /* ================= iOS 18 BOTTOM SHEETS ================= */
+    .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(3px);
-      z-index: 80;
+      background: rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 70;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.22s ease;
     }
-    .backdrop.open {
+    .sheet-backdrop.open {
       opacity: 1;
       pointer-events: auto;
     }
     .sheet {
       position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 90;
-      background: var(--bg-card);
-      border-top: 1px solid var(--border);
-      border-radius: 20px 20px 0 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-elevated);
+      border-radius: 26px 26px 0 0;
+      box-shadow: 0 -12px 44px rgba(0, 0, 0, 0.22);
+      z-index: 80;
+      transform: translateY(104%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       max-height: 82vh;
       display: flex;
       flex-direction: column;
-      transform: translateY(105%);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 -10px 35px rgba(0,0,0,0.28);
-      max-width: 720px;
-      margin: 0 auto;
+      padding-bottom: var(--safe-bottom);
     }
     .sheet.open {
       transform: translateY(0);
     }
     .sheet-handle {
-      width: 38px; height: 4px;
-      background: var(--border);
+      width: 38px;
+      height: 5px;
+      background: var(--border-strong);
       border-radius: 99px;
       margin: 10px auto 4px;
       flex-shrink: 0;
     }
     .sheet-header {
-      padding: 8px 18px 12px;
-      border-bottom: 1px solid var(--border);
+      padding: 8px 20px 14px;
+      border-bottom: 0.5px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-shrink: 0;
     }
     .sheet-title {
-      font-family: Georgia, serif;
       font-size: 17px;
       font-weight: 700;
-      margin: 0;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
     .sheet-close {
-      background: var(--bg-elev);
+      background: var(--seg-bg);
+      color: var(--text-muted);
       border: none;
-      color: var(--text-secondary);
-      width: 30px; height: 30px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      font-size: 16px;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .sheet-body {
-      padding: 14px 18px 28px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* TOC List inside Sheet */
-    .toc-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .toc-item {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      color: var(--text);
-    }
-    .toc-item.current {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .toc-item-left {
-      min-width: 0;
-      flex: 1;
-      cursor: pointer;
-      text-align: left;
-    }
-    .toc-item-num {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .toc-item-name {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .toc-item-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .toc-audio-btn {
-      background: var(--gold-soft);
-      color: var(--text);
-      border: 1px solid var(--gold);
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 11.5px;
-      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+    }
+    .sheet-body {
+      padding: 16px 20px 22px;
+      overflow-y: auto;
     }
 
-    /* Settings Controls */
+    /* Settings Sheet Controls */
     .setting-group {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .setting-label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
       margin-bottom: 8px;
-      display: block;
     }
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 10px;
     }
-    .theme-chip {
-      border-radius: 12px;
-      padding: 10px 6px;
+    .theme-swatch {
+      border-radius: 14px;
+      padding: 12px 8px;
       text-align: center;
+      cursor: pointer;
+      border: 1.5px solid var(--border-strong);
       font-size: 12px;
       font-weight: 600;
-      cursor: pointer;
-      border: 2px solid var(--border);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
     }
-    .theme-chip.active {
+    .theme-swatch.active {
       border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
     }
-    .theme-dot {
-      width: 24px; height: 24px;
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      border: 1px solid rgba(128,128,128,0.3);
+      border: 1px solid rgba(0,0,0,0.15);
     }
     .segmented-row {
       display: flex;
-      background: var(--bg-elev);
-      padding: 4px;
+      background: var(--seg-bg);
+      padding: 3px;
       border-radius: 12px;
       gap: 4px;
     }
@@ -1013,7 +1216,7 @@
       flex: 1;
       background: transparent;
       border: none;
-      color: var(--text);
+      color: var(--text-secondary);
       padding: 8px 10px;
       border-radius: 9px;
       font-size: 13px;
@@ -1021,60 +1224,110 @@
       cursor: pointer;
     }
     .seg-btn.active {
-      background: var(--bg-card);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-      color: var(--accent);
+      background: var(--seg-thumb);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
     .size-stepper {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--bg-elev);
+      background: var(--seg-bg);
       border-radius: 12px;
       padding: 6px 10px;
     }
     .step-btn {
-      width: 42px; height: 36px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
+      background: var(--seg-thumb);
+      border: none;
       color: var(--text);
-      font-size: 16px;
+      width: 44px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     .size-val {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
+      color: var(--text);
     }
 
-    /* Search input */
+    /* TOC List */
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 10px;
+      border-bottom: 0.5px solid var(--border);
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .toc-item.current {
+      background: var(--accent-soft);
+    }
+    .toc-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .toc-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 24px;
+    }
+    .toc-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .toc-audio-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      border-radius: 980px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Search & Bookmarks */
     .search-input-wrap {
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .search-input {
       flex: 1;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--seg-bg);
+      border: none;
       border-radius: 12px;
       padding: 10px 14px;
       font-size: 14px;
+      color: var(--text);
       outline: none;
     }
-    .search-input:focus { border-color: var(--accent); }
     .search-result-item {
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 12px;
+      border-radius: 14px;
       background: var(--bg);
-      border: 1px solid var(--border);
       margin-bottom: 8px;
       cursor: pointer;
     }
     .search-result-ch {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 4px;
@@ -1087,102 +1340,122 @@
     .search-result-text mark {
       background: var(--accent-soft);
       color: var(--accent);
-      font-weight: 700;
-      padding: 0 2px;
-      border-radius: 3px;
-    }
-
-    /* Toast notification */
-    .toast {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--text);
-      color: var(--bg);
-      padding: 9px 16px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 120;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-    }
-    body.has-audio-dock .toast {
-      bottom: 148px;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      padding: 0 3px;
+      border-radius: 4px;
     }
 
     /* Sleep Timer Sheet */
     .sleep-status-box {
-      background: var(--gold-soft);
-      border: 1px solid var(--gold);
-      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 16px;
       padding: 12px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .sleep-status-box.active {
+    .sleep-status-box.visible {
       display: flex;
     }
     .sleep-status-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--accent);
     }
     .sleep-status-sub {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-secondary);
       margin-top: 2px;
-      font-variant-numeric: tabular-nums;
+    }
+    .sleep-cancel-btn {
+      background: var(--bg-card);
+      color: #FF3B30;
+      border: none;
+      border-radius: 980px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
     }
     .sleep-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
     }
     .sleep-option-btn {
       background: var(--bg);
       border: 1.5px solid var(--border);
-      border-radius: 13px;
-      padding: 12px 12px;
+      border-radius: 16px;
+      padding: 12px;
       text-align: left;
       cursor: pointer;
-      color: var(--text);
       display: flex;
       flex-direction: column;
       gap: 3px;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .sleep-option-btn:active { transform: scale(0.97); }
     .sleep-option-btn.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
-    .sleep-opt-main {
-      font-size: 13.5px;
+    .sleep-opt-title {
+      font-size: 14px;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      color: var(--text);
     }
     .sleep-opt-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
     }
     .sleep-custom-row {
       display: flex;
       gap: 8px;
-      margin-top: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: rgba(29, 29, 31, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 980px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .continue-card {
+        padding: 15px;
+        gap: 14px;
+      }
+      .continue-cover {
+        width: 80px;
+        height: 120px;
+      }
+      .book-card {
+        padding: 14px;
+        gap: 14px;
+      }
+      .book-cover-wrap {
+        width: 80px;
+        height: 120px;
+      }
     }
   </style>
 </head>
@@ -1192,187 +1465,190 @@
     <div class="reading-progress-fill" id="readingProgressFill"></div>
   </div>
 
-  <!-- Library Header -->
+  <!-- Apple Books Navigation Header -->
   <header class="app-header" id="appHeader">
-    <div class="brand-wrap">
-      <div class="brand-crest">HP</div>
-      <div class="brand-titles">
-        <h1 class="brand-title">Гарри Поттер</h1>
-        <div class="brand-sub">Книги «Росмэн» • Аудио: А. Клюквин</div>
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="brand-eyebrow">APPLE BOOKS • ПЕРЕВОД «РОСМЭН» • А. КЛЮКВИН</div>
+        <div class="header-actions">
+          <button class="icon-btn" onclick="openBookmarksSheet()" title="Закладки">
+            🔖 <span class="badge-count" id="bookmarksCountBadge">0</span>
+          </button>
+          <button class="icon-btn" onclick="openSettingsSheet()" title="Вид и шрифт">
+            Aa
+          </button>
+        </div>
       </div>
-    </div>
-    <div class="header-actions">
-      <button class="icon-btn" onclick="openBookmarksSheet()" title="Закладки">
-        <span>🔖</span>
-        <span id="bookmarksCountBadge">0</span>
-      </button>
-      <button class="icon-btn" onclick="openSettingsSheet()" title="Настройки чтения">
-        <span>Aa</span>
-      </button>
+      <div class="header-large-row">
+        <h1 class="brand-title">Библиотека</h1>
+        <div class="ios-segmented" id="libraryModeSwitch">
+          <button class="ios-seg-btn active" data-lib-mode="all" onclick="setLibraryViewMode('all')">Все</button>
+          <button class="ios-seg-btn" data-lib-mode="shelf" onclick="setLibraryViewMode('shelf')">Полка 3D</button>
+          <button class="ios-seg-btn" data-lib-mode="list" onclick="setLibraryViewMode('list')">Подробно</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- Library Surface -->
+  <!-- Library View -->
   <main class="library-view" id="libraryView">
+    <div class="ios-section-header">
+      <h2 class="ios-section-title">Читаете сейчас</h2>
+      <button class="ios-section-link" onclick="openBookAndListen(state.lastBookId || 1)">🎧 Слушать Клюквина ›</button>
+    </div>
     <div id="continueReadingSlot"></div>
 
-    <div class="shelf-header">
-      <h2 class="shelf-title">Книжная полка и Аудио</h2>
-      <span class="shelf-meta">199 глав • Озвучка А. Клюквина</span>
+    <div class="apple-shelf-wrap" id="appleShelfSection">
+      <div class="ios-section-header">
+        <h2 class="ios-section-title">Книжная полка • 7 томов</h2>
+        <span style="font-size:12.5px;color:var(--text-muted);font-weight:500;">199 аудиоглав</span>
+      </div>
+      <div class="apple-shelf-grid" id="appleShelfGrid"></div>
     </div>
 
-    <div class="books-grid" id="booksGrid"></div>
+    <div id="detailedListSection">
+      <div class="ios-section-header">
+        <h2 class="ios-section-title">Коллекция «Росмэн»</h2>
+        <span style="font-size:12.5px;color:var(--text-muted);font-weight:500;">Текст + Озвучка</span>
+      </div>
+      <div class="books-grid" id="booksGrid"></div>
+    </div>
   </main>
 
-  <!-- Reader Surface -->
+  <!-- Reader View -->
   <section class="reader-view" id="readerView">
     <div class="reader-topbar" id="readerTopbar">
-      <button class="icon-btn" onclick="closeReader()">← Полка</button>
-      <div class="reader-nav-title" onclick="openTocSheet()">
-        <div class="reader-book-name" id="readerBookName">Гарри Поттер</div>
-        <div class="reader-ch-name" id="readerChName">Глава 1 ▾</div>
-      </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="audioTopbarBtn" onclick="playCurrentReaderChapter()" title="Слушать главу (А. Клюквин)">🎧</button>
-        <button class="icon-btn" onclick="openSearchSheet()" title="Поиск по книге">🔍</button>
-        <button class="icon-btn" id="bookmarkToggleBtn" onclick="toggleCurrentBookmark()" title="Закладка">🔖</button>
-        <button class="icon-btn" onclick="openSettingsSheet()" title="Шрифт и тема">Aa</button>
-        <button class="icon-btn" onclick="openTocSheet()" title="Оглавление">☰</button>
+      <div class="reader-topbar-inner">
+        <button class="back-btn" onclick="closeReader()">Библиотека</button>
+        <div class="reader-book-info" onclick="openTocSheet()">
+          <div class="reader-book-name" id="readerBookName">Гарри Поттер</div>
+          <div class="reader-ch-name" id="readerChName">Глава 1 ▾</div>
+        </div>
+        <div class="reader-tools">
+          <button class="icon-btn" id="audioTopbarBtn" onclick="playCurrentReaderChapter()" title="Озвучка главы (А. Клюквин)">🎧</button>
+          <button class="icon-btn" onclick="openSearchSheet()" title="Поиск по книге">🔍</button>
+          <button class="icon-btn" id="bookmarkToggleBtn" onclick="toggleCurrentBookmark()" title="Закладка">🔖</button>
+          <button class="icon-btn" onclick="openSettingsSheet()" title="Шрифт и тема">Aa</button>
+          <button class="icon-btn" onclick="openTocSheet()" title="Оглавление">☰</button>
+        </div>
       </div>
     </div>
 
-    <article class="reader-container" id="readerContainer">
-      <header class="chapter-header">
-        <div class="chapter-eyebrow" id="chapterEyebrow">Книга I • Глава 1</div>
+    <div class="reader-container">
+      <div class="chapter-header">
+        <div class="chapter-eyebrow" id="chapterEyebrow">КНИГА I • ГЛАВА 1</div>
         <h1 class="chapter-title" id="chapterTitle">Загрузка…</h1>
-        <div class="chapter-meta" id="chapterMeta"></div>
+        <div class="chapter-meta" id="chapterMeta">Перевод «Росмэн»</div>
         <div class="chapter-audio-card" id="chapterAudioCard">
-          <div class="chapter-audio-info">
-            <div class="chapter-audio-title">
-              <span>🎧 Аудиокнига • Александр Клюквин</span>
+          <div class="chapter-audio-left">
+            <div class="chapter-audio-icon">🎧</div>
+            <div style="min-width:0;">
+              <div class="chapter-audio-title">Александр Клюквин • Аудиокнига</div>
+              <div class="chapter-audio-sub" id="chapterAudioSub">Перевод «Росмэн» • Нажмите для прослушивания</div>
             </div>
-            <div class="chapter-audio-sub" id="chapterAudioSub">Перевод «Росмэн» • Длительность: —</div>
           </div>
-          <button class="chapter-audio-play-btn" id="chapterAudioPlayBtn" onclick="playCurrentReaderChapter()">
-            ▶ Слушать
-          </button>
+          <button class="chapter-audio-play" id="chapterAudioPlayBtn" onclick="playCurrentReaderChapter()">▶ Слушать</button>
         </div>
-      </header>
-      <div class="reader-content" id="readerContent"></div>
-    </article>
+      </div>
 
-    <footer class="chapter-footer">
-      <div class="chapter-nav-grid">
-        <button class="nav-card-btn prev" id="prevChapterBtn" onclick="stepChapter(-1)">
-          <span class="nav-card-dir">← Предыдущая</span>
-          <span class="nav-card-title" id="prevChapterLabel">—</span>
+      <article class="reader-content" id="readerContent"></article>
+
+      <div class="chapter-nav">
+        <button class="nav-card-btn" id="prevChapterBtn" onclick="stepChapter(-1)">
+          <div class="nav-dir">‹ Предыдущая глава</div>
+          <div class="nav-ch-title" id="prevChapterLabel">—</div>
         </button>
         <button class="nav-card-btn next" id="nextChapterBtn" onclick="stepChapter(1)">
-          <span class="nav-card-dir">Следующая →</span>
-          <span class="nav-card-title" id="nextChapterLabel">—</span>
+          <div class="nav-dir">Следующая глава ›</div>
+          <div class="nav-ch-title" id="nextChapterLabel">—</div>
         </button>
       </div>
-      <button class="btn-secondary" style="justify-content:center; padding:11px;" onclick="openTocSheet()">
-        ☰ Открыть список всех глав
-      </button>
-    </footer>
+    </div>
   </section>
 
-  <!-- Sticky Audiobook Dock -->
-  <aside class="audio-dock" id="audioDock">
+  <!-- Floating Apple Music Capsule Player -->
+  <div class="audio-dock" id="audioDock">
     <div class="audio-dock-inner">
       <div class="audio-top-row">
-        <div class="audio-track-meta" onclick="jumpToPlayingChapter()" title="Перейти к тексту главы">
-          <img class="audio-mini-cover" id="audioMiniCover" src="covers/cover_1.jpg" alt="Обложка" />
-          <div class="audio-titles">
-            <div class="audio-book-line" id="audioBookLine">Гарри Поттер • Читает А. Клюквин</div>
-            <div class="audio-ch-line" id="audioChLine">Глава 1. Мальчик, который выжил</div>
+        <div class="audio-track-info" onclick="jumpToPlayingChapter()" title="Перейти к читаемой главе">
+          <img class="audio-mini-cover" id="audioMiniCover" src="covers/cover_1.jpg" alt="Cover" />
+          <div class="audio-meta-text">
+            <div class="audio-ch-line" id="audioChLine">Глава 1 — Мальчик, который выжил</div>
+            <div class="audio-book-line" id="audioBookLine">Александр Клюквин • Росмэн</div>
           </div>
         </div>
         <div class="audio-top-pills">
           <button class="audio-pill-btn" id="audioSleepBtn" onclick="openSleepTimerSheet()" title="Ночной режим (таймер сна)">🌙 Сон</button>
-          <button class="audio-pill-btn" id="audioSyncBtn" onclick="syncTextToAudio(true)" title="Прокрутить текст к текущему моменту озвучки">📍 К тексту</button>
-          <button class="audio-pill-btn" id="audioFollowBtn" onclick="toggleAudioFollow()" title="Автоскролл текста за голосом чтеца">👁 Авто</button>
+          <button class="audio-pill-btn" id="audioSyncBtn" onclick="syncTextToAudio(true)" title="Прокрутить текст к текущему моменту аудио">📍 К тексту</button>
+          <button class="audio-pill-btn" id="audioFollowBtn" onclick="toggleAudioFollow()" title="Автопрокрутка текста за голосом">👁 Авто</button>
           <button class="audio-pill-btn" id="audioSpeedBtn" onclick="cycleAudioSpeed()" title="Скорость озвучки">1x</button>
-          <button class="audio-pill-btn" onclick="closeAudioDock()" title="Скрыть плеер">✕</button>
+          <button class="audio-close-btn" onclick="closeAudioDock()" title="Скрыть плеер">✕</button>
         </div>
       </div>
-      <div class="audio-seek-row">
-        <span class="audio-time-lbl" id="audioCurTime">00:00</span>
-        <input type="range" class="audio-range" id="audioSeekRange" min="0" max="100" value="0" step="1" oninput="onAudioScrubInput(this.value)" onchange="onAudioScrubChange(this.value)" />
-        <span class="audio-time-lbl right" id="audioDurTime">00:00</span>
+
+      <div class="audio-scrub-row">
+        <span class="audio-time" id="audioCurTime">00:00</span>
+        <input type="range" class="audio-range" id="audioSeekRange" min="0" max="100" step="0.1" value="0" oninput="onAudioScrubInput(this.value)" onchange="onAudioScrubChange(this.value)" />
+        <span class="audio-time right" id="audioDurTime">00:00</span>
       </div>
+
       <div class="audio-controls-row">
         <button class="audio-ctrl-btn" onclick="stepAudioChapter(-1)" title="Предыдущая глава">⏮ Гл.</button>
-        <div class="audio-transport">
-          <button class="audio-ctrl-btn" onclick="seekAudioRelative(-15)">↺ -15с</button>
-          <button class="audio-main-play" id="audioMainPlayBtn" onclick="toggleAudioPlayPause()">▶ Слушать</button>
-          <button class="audio-ctrl-btn" onclick="seekAudioRelative(15)">+15с ↻</button>
-        </div>
+        <button class="audio-ctrl-btn" onclick="seekAudioRelative(-15)" title="Назад 15 сек">↺ 15</button>
+        <button class="audio-play-main" id="audioMainPlayBtn" onclick="toggleAudioPlayPause()">▶ Слушать</button>
+        <button class="audio-ctrl-btn" onclick="seekAudioRelative(15)" title="Вперёд 15 сек">15 ↻</button>
         <button class="audio-ctrl-btn" onclick="stepAudioChapter(1)" title="Следующая глава">Гл. ⏭</button>
       </div>
     </div>
-  </aside>
-
-  <!-- Shared Backdrop -->
-  <div class="backdrop" id="sheetBackdrop" onclick="closeAllSheets()"></div>
-
-  <!-- TOC Sheet -->
-  <div class="sheet" id="tocSheet">
-    <div class="sheet-handle"></div>
-    <div class="sheet-header">
-      <h3 class="sheet-title" id="tocSheetTitle">Оглавление</h3>
-      <button class="sheet-close" onclick="closeAllSheets()">✕</button>
-    </div>
-    <div class="sheet-body">
-      <div class="toc-list" id="tocList"></div>
-    </div>
   </div>
 
-  <!-- Settings Sheet -->
+  <!-- Modal Sheet Backdrop -->
+  <div class="sheet-backdrop" id="sheetBackdrop" onclick="closeAllSheets()"></div>
+
+  <!-- 1. Apple Books Appearance Sheet (Aa) -->
   <div class="sheet" id="settingsSheet">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
-      <h3 class="sheet-title">Настройки чтения</h3>
+      <span class="sheet-title">Вид и типографика</span>
       <button class="sheet-close" onclick="closeAllSheets()">✕</button>
     </div>
     <div class="sheet-body">
       <div class="setting-group">
-        <span class="setting-label">Тема оформления</span>
+        <span class="setting-label">Тема страницы Apple Books</span>
         <div class="theme-grid">
-          <div class="theme-chip" data-theme-choice="parchment" onclick="setTheme('parchment')" style="background:#F4EFE4; color:#221B14;">
-            <span class="theme-dot" style="background:#8B2318;"></span>
-            <span>Пергамент</span>
+          <div class="theme-swatch" data-theme-choice="light" onclick="setTheme('light')" style="background:#F5F5F7;color:#1D1D1F;">
+            <span class="swatch-dot" style="background:#FFFFFF;"></span>
+            <span>Светлая</span>
           </div>
-          <div class="theme-chip" data-theme-choice="light" onclick="setTheme('light')" style="background:#FFFFFF; color:#161618;">
-            <span class="theme-dot" style="background:#7F1D1D;"></span>
-            <span>Дневная</span>
+          <div class="theme-swatch" data-theme-choice="parchment" onclick="setTheme('parchment')" style="background:#F2ECE1;color:#241E16;">
+            <span class="swatch-dot" style="background:#E4D7C1;"></span>
+            <span>Сепия</span>
           </div>
-          <div class="theme-chip" data-theme-choice="night" onclick="setTheme('night')" style="background:#161D2C; color:#DCE3F2;">
-            <span class="theme-dot" style="background:#DFB55B;"></span>
-            <span>Ночь</span>
+          <div class="theme-swatch" data-theme-choice="night" onclick="setTheme('night')" style="background:#1C1C1E;color:#F5F5F7;">
+            <span class="swatch-dot" style="background:#2C2C2E;"></span>
+            <span>Сумерки</span>
           </div>
-          <div class="theme-chip" data-theme-choice="oled" onclick="setTheme('oled')" style="background:#050507; color:#CECED6;">
-            <span class="theme-dot" style="background:#D6A94E;"></span>
+          <div class="theme-swatch" data-theme-choice="oled" onclick="setTheme('oled')" style="background:#000000;color:#E5E5EA;">
+            <span class="swatch-dot" style="background:#000000;border-color:#3A3A3C;"></span>
             <span>OLED</span>
           </div>
         </div>
       </div>
 
       <div class="setting-group">
-        <span class="setting-label">Шрифт текста</span>
+        <span class="setting-label">Шрифт книги</span>
         <div class="segmented-row">
-          <button class="seg-btn" id="fontSerifBtn" onclick="setFontFamily('serif')" style="font-family:Georgia,serif;">Книжный (Georgia)</button>
-          <button class="seg-btn" id="fontSansBtn" onclick="setFontFamily('sans')">Без засечек (SF/Inter)</button>
+          <button class="seg-btn" id="fontSerifBtn" onclick="setFontFamily('serif')" style="font-family:Georgia,serif;">New York (Антиква)</button>
+          <button class="seg-btn" id="fontSansBtn" onclick="setFontFamily('sans')">SF Pro (Гротеск)</button>
         </div>
       </div>
 
       <div class="setting-group">
-        <span class="setting-label">Размер шрифта</span>
+        <span class="setting-label">Размер текста</span>
         <div class="size-stepper">
-          <button class="step-btn" onclick="changeFontSize(-1)">A−</button>
+          <button class="step-btn" onclick="changeFontSize(-1)">А−</button>
           <span class="size-val" id="fontSizeLabel">18 px</span>
-          <button class="step-btn" onclick="changeFontSize(1)">A+</button>
+          <button class="step-btn" onclick="changeFontSize(1)">А+</button>
         </div>
       </div>
 
@@ -1380,12 +1656,12 @@
         <span class="setting-label">Межстрочный интервал</span>
         <div class="segmented-row">
           <button class="seg-btn" data-lh="1.48" onclick="setLineHeight(1.48)">Плотный</button>
-          <button class="seg-btn" data-lh="1.68" onclick="setLineHeight(1.68)">Стандарт</button>
-          <button class="seg-btn" data-lh="1.88" onclick="setLineHeight(1.88)">Просторный</button>
+          <button class="seg-btn" data-lh="1.68" onclick="setLineHeight(1.68)">Комфорт</button>
+          <button class="seg-btn" data-lh="1.88" onclick="setLineHeight(1.88)">Свободный</button>
         </div>
       </div>
 
-      <div class="setting-group" style="margin-bottom:0;">
+      <div class="setting-group" style="margin-bottom:4px;">
         <span class="setting-label">Выравнивание</span>
         <div class="segmented-row">
           <button class="seg-btn" data-align="justify" onclick="setTextAlign('justify')">По ширине</button>
@@ -1395,26 +1671,38 @@
     </div>
   </div>
 
-  <!-- Search Sheet -->
+  <!-- 2. Table of Contents Sheet -->
+  <div class="sheet" id="tocSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <span class="sheet-title" id="tocSheetTitle">Оглавление</span>
+      <button class="sheet-close" onclick="closeAllSheets()">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="toc-list" id="tocList"></div>
+    </div>
+  </div>
+
+  <!-- 3. Search Sheet -->
   <div class="sheet" id="searchSheet">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
-      <h3 class="sheet-title" id="searchSheetTitle">Поиск по книге</h3>
+      <span class="sheet-title">Поиск по книге</span>
       <button class="sheet-close" onclick="closeAllSheets()">✕</button>
     </div>
     <div class="sheet-body">
       <div class="search-input-wrap">
-        <input type="search" class="search-input" id="bookSearchInput" placeholder="Введите фразу, имя или заклинание…" oninput="runBookSearch(this.value)" />
+        <input type="text" class="search-input" id="searchInput" placeholder="Введите слово, имя или заклинание…" oninput="onSearchInput(this.value)" />
       </div>
-      <div id="searchResultsList"></div>
+      <div id="searchResultsBox"></div>
     </div>
   </div>
 
-  <!-- Bookmarks Sheet -->
+  <!-- 4. Bookmarks Sheet -->
   <div class="sheet" id="bookmarksSheet">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
-      <h3 class="sheet-title">Мои закладки</h3>
+      <span class="sheet-title">Мои закладки</span>
       <button class="sheet-close" onclick="closeAllSheets()">✕</button>
     </div>
     <div class="sheet-body">
@@ -1422,64 +1710,70 @@
     </div>
   </div>
 
-  <!-- Sleep Timer Sheet (Ночной режим) -->
+  <!-- 5. Sleep Timer (Ночной режим) Sheet -->
   <div class="sheet" id="sleepSheet">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
-      <h3 class="sheet-title">🌙 Ночной режим • Таймер сна</h3>
+      <span class="sheet-title">🌙 Ночной режим • Таймер сна</span>
       <button class="sheet-close" onclick="closeAllSheets()">✕</button>
     </div>
     <div class="sheet-body">
       <div class="sleep-status-box" id="sleepStatusBox">
-        <div>
-          <div class="sleep-status-title" id="sleepStatusTitle">Таймер сна активен</div>
-          <div class="sleep-status-sub" id="sleepStatusSub">Остановка через —</div>
+        <div class="sleep-status-text">
+          <div class="sleep-status-title" id="sleepStatusTitle">Таймер активен</div>
+          <div class="sleep-status-sub" id="sleepStatusSub">Озвучка остановится автоматически</div>
         </div>
-        <button class="audio-pill-btn" style="padding:7px 11px;font-size:12px;" onclick="cancelSleepTimer(true)">Отключить</button>
+        <button class="sleep-cancel-btn" onclick="cancelSleepTimer(true)">Отключить</button>
       </div>
 
-      <span class="setting-label">Остановить по главам</span>
-      <div class="sleep-grid">
-        <button class="sleep-option-btn" data-sleep-opt="ch_1" onclick="setSleepChapters(1)">
-          <span class="sleep-opt-main">📖 После этой главы</span>
-          <span class="sleep-opt-sub">Дочитать текущую главу и выключить</span>
-        </button>
-        <button class="sleep-option-btn" data-sleep-opt="ch_2" onclick="setSleepChapters(2)">
-          <span class="sleep-opt-main">📚 После 2 глав</span>
-          <span class="sleep-opt-sub">Текущая + следующая глава</span>
-        </button>
+      <div class="setting-group">
+        <span class="setting-label">Остановить по главам</span>
+        <div class="sleep-grid">
+          <button class="sleep-option-btn" data-sleep-key="ch_1" onclick="setSleepChapters(1)">
+            <span class="sleep-opt-title">📖 После этой главы</span>
+            <span class="sleep-opt-sub">Дочитать текущую главу до конца и встать на паузу</span>
+          </button>
+          <button class="sleep-option-btn" data-sleep-key="ch_2" onclick="setSleepChapters(2)">
+            <span class="sleep-opt-title">📚 После 2 глав</span>
+            <span class="sleep-opt-sub">Текущая + ещё одна глава</span>
+          </button>
+        </div>
       </div>
 
-      <span class="setting-label">Остановить по времени (плавное затухание)</span>
-      <div class="sleep-grid">
-        <button class="sleep-option-btn" data-sleep-opt="min_15" onclick="setSleepMinutes(15)">
-          <span class="sleep-opt-main">⏱ 15 минут</span>
-          <span class="sleep-opt-sub">Плавное затухание звука в конце</span>
-        </button>
-        <button class="sleep-option-btn" data-sleep-opt="min_30" onclick="setSleepMinutes(30)">
-          <span class="sleep-opt-main">⏱ 30 минут</span>
-          <span class="sleep-opt-sub">Оптимально перед сном</span>
-        </button>
-        <button class="sleep-option-btn" data-sleep-opt="min_45" onclick="setSleepMinutes(45)">
-          <span class="sleep-opt-main">⏱ 45 минут</span>
-          <span class="sleep-opt-sub">Средняя продолжительность</span>
-        </button>
-        <button class="sleep-option-btn" data-sleep-opt="min_60" onclick="setSleepMinutes(60)">
-          <span class="sleep-opt-main">⏱ 60 минут (1 час)</span>
-          <span class="sleep-opt-sub">Длинная вечерняя сессия</span>
-        </button>
+      <div class="setting-group">
+        <span class="setting-label">Остановить через время (с плавным затуханием звука)</span>
+        <div class="sleep-grid">
+          <button class="sleep-option-btn" data-sleep-key="min_15" onclick="setSleepMinutes(15)">
+            <span class="sleep-opt-title">⏱ 15 минут</span>
+            <span class="sleep-opt-sub">Короткий таймер перед сном</span>
+          </button>
+          <button class="sleep-option-btn" data-sleep-key="min_30" onclick="setSleepMinutes(30)">
+            <span class="sleep-opt-title">🌙 30 минут</span>
+            <span class="sleep-opt-sub">Оптимально для засыпания</span>
+          </button>
+          <button class="sleep-option-btn" data-sleep-key="min_45" onclick="setSleepMinutes(45)">
+            <span class="sleep-opt-title">🌌 45 минут</span>
+            <span class="sleep-opt-sub">Примерно полторы главы</span>
+          </button>
+          <button class="sleep-option-btn" data-sleep-key="min_60" onclick="setSleepMinutes(60)">
+            <span class="sleep-opt-title">💤 60 минут</span>
+            <span class="sleep-opt-sub">Один час чтения Клюквина</span>
+          </button>
+        </div>
       </div>
 
-      <span class="setting-label">Своё время (в минутах)</span>
-      <div class="sleep-custom-row">
-        <input type="number" min="1" max="360" class="search-input" id="customSleepMinInput" placeholder="Например: 20" />
-        <button class="chapter-audio-play-btn" onclick="applyCustomSleepMinutes()">Запустить</button>
+      <div class="setting-group" style="margin-bottom:4px;">
+        <span class="setting-label">Своё время (в минутах)</span>
+        <div class="sleep-custom-row">
+          <input type="number" class="search-input" id="customSleepMinInput" min="1" max="360" placeholder="Например: 20" />
+          <button class="btn-primary" style="flex:0 0 auto;padding:10px 18px;" onclick="applyCustomSleepMinutes()">Запустить</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div class="toast" id="toastMsg"></div>
+  <!-- Toast Notification -->
+  <div class="toast" id="toastMsg">Сохранено</div>
 
   <script>
     const CATALOG = [
@@ -1787,7 +2081,9 @@
     const bookCache = {};
 
     let state = {
-      theme: 'parchment',
+      theme: 'light',
+      appleBooksThemeMigrated: true,
+      libraryViewMode: 'all',
       fontFamily: 'serif',
       fontSize: 18,
       lineHeight: 1.68,
@@ -1859,6 +2155,10 @@
         const raw = localStorage.getItem(STATE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          if (!parsed.appleBooksThemeMigrated) {
+            parsed.theme = 'light';
+            parsed.appleBooksThemeMigrated = true;
+          }
           state = Object.assign({}, state, parsed);
         }
       } catch (e) {}
@@ -1889,8 +2189,8 @@
       root.setProperty('--reader-align', state.textAlign);
 
       if (tg) {
-        const themeBgMap = { parchment: '#F4EFE4', light: '#F7F7F5', night: '#0F141F', oled: '#050507' };
-        const bgHex = themeBgMap[state.theme] || '#F4EFE4';
+        const themeBgMap = { light: '#F5F5F7', parchment: '#F2ECE1', night: '#121214', oled: '#000000' };
+        const bgHex = themeBgMap[state.theme] || '#F5F5F7';
         try {
           if (tg.setBackgroundColor) tg.setBackgroundColor(bgHex);
           if (tg.setHeaderColor) tg.setHeaderColor(bgHex);
@@ -1925,8 +2225,24 @@
     function setLineHeight(lh) { state.lineHeight = lh; haptic('light'); applyVisualSettings(); saveState(); }
     function setTextAlign(al) { state.textAlign = al; haptic('light'); applyVisualSettings(); saveState(); }
 
+    function setLibraryViewMode(mode) {
+      state.libraryViewMode = mode;
+      haptic('light');
+      document.querySelectorAll('[data-lib-mode]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lib-mode') === mode);
+      });
+      const shelfSec = document.getElementById('appleShelfSection');
+      const listSec = document.getElementById('detailedListSection');
+      if (shelfSec && listSec) {
+        shelfSec.style.display = (mode === 'list') ? 'none' : 'block';
+        listSec.style.display = (mode === 'shelf') ? 'none' : 'block';
+      }
+      saveState();
+    }
+
     function renderLibrary() {
       const slot = document.getElementById('continueReadingSlot');
+      const shelfGrid = document.getElementById('appleShelfGrid');
       const grid = document.getElementById('booksGrid');
 
       const activeId = state.lastBookId || 1;
@@ -1937,7 +2253,7 @@
       const hasStarted = Boolean(state.lastBookId);
       const trk = getAudioTrack(activeMeta.id, chIdx);
       const audioResumeStr = (prog.audioTime && prog.audioTime > 5 && trk)
-        ? ` • 🎧 ${formatTime(prog.audioTime)} / ${trk.durationStr}`
+        ? ` • 🎧 ${formatTime(prog.audioTime)} из ${trk.durationStr}`
         : (trk ? ` • 🎧 ${trk.durationStr}` : '');
 
       slot.innerHTML = `
@@ -1945,21 +2261,41 @@
           <img class="continue-cover" src="${activeMeta.cover}" alt="${activeMeta.title}" onclick="openBook(${activeMeta.id}, ${chIdx}, ${prog.paraIndex || 0})" />
           <div class="continue-info">
             <div class="continue-eyebrow">
-              <span>${hasStarted ? '⚡ Продолжить чтение или аудио' : '✨ Начать с 1-й книги («Философский камень»)'}</span>
+              <span>${hasStarted ? `ГЛАВА ${chIdx + 1} ИЗ ${activeMeta.chapterCount} • ПРОДОЛЖИТЬ` : 'КНИГА I • НАЧАТЬ ЧТЕНИЕ ИЛИ АУДИО'}</span>
             </div>
             <h3 class="continue-book" onclick="openBook(${activeMeta.id}, ${chIdx}, ${prog.paraIndex || 0})">${activeMeta.title}</h3>
             <div class="continue-chapter">${activeMeta.chapterTitles[chIdx] || 'Глава 1'}${audioResumeStr}</div>
-            <div class="progress-row" style="margin-bottom:8px;">
-              <div class="progress-track"><div class="progress-fill" style="width:${hasStarted ? pct : 4}%"></div></div>
-              <span class="progress-label">Гл. ${chIdx + 1}/${activeMeta.chapterCount} • ${hasStarted ? pct : 0}%</span>
+            <div class="progress-row">
+              <div class="progress-track"><div class="progress-fill" style="width:${hasStarted ? pct : 6}%"></div></div>
+              <span class="progress-label">${hasStarted ? pct : 0}%</span>
             </div>
-            <div class="book-actions" style="margin-top:0;">
-              <button class="btn-primary" onclick="openBook(${activeMeta.id}, ${chIdx}, ${prog.paraIndex || 0})">📖 Читать</button>
-              <button class="btn-audio" onclick="openBookAndListen(${activeMeta.id}, ${chIdx})">🎧 Слушать (Клюквин)</button>
+            <div class="book-actions">
+              <button class="btn-primary" onclick="openBook(${activeMeta.id}, ${chIdx}, ${prog.paraIndex || 0})">Продолжить</button>
+              <button class="btn-audio" onclick="openBookAndListen(${activeMeta.id}, ${chIdx})">🎧 Аудио (Клюквин)</button>
             </div>
           </div>
         </div>
       `;
+
+      if (shelfGrid) {
+        shelfGrid.innerHTML = CATALOG.map(b => {
+          const bAudio = AUDIO_CATALOG[String(b.id)];
+          const audioDur = bAudio ? bAudio.totalDuration : '';
+          const shortTitle = b.title.replace(/^Гарри Поттер и /i, '');
+          const displayTitle = shortTitle.charAt(0).toUpperCase() + shortTitle.slice(1);
+          return `
+            <div class="shelf-book-item" onclick="openBook(${b.id})">
+              <div class="shelf-cover-box">
+                <img class="shelf-cover-img" src="${b.cover}" alt="${b.title}" loading="lazy" />
+                <span class="book-roman-badge">${b.roman}</span>
+                <span class="shelf-audio-pill" onclick="event.stopPropagation(); openBookAndListen(${b.id})">🎧</span>
+              </div>
+              <div class="shelf-book-title">${displayTitle}</div>
+              <div class="shelf-book-sub">${b.chapterCount} гл. • ${audioDur}</div>
+            </div>
+          `;
+        }).join('');
+      }
 
       grid.innerHTML = CATALOG.map(b => {
         const bp = state.booksProgress[b.id];
@@ -1969,7 +2305,7 @@
         const audioDur = bAudio ? bAudio.totalDuration : '';
         const statusText = bp
           ? `Глава ${cIdx + 1} из ${b.chapterCount} • ${bPct}%`
-          : `${b.chapterCount} глав • 🎧 ${audioDur}`;
+          : `${b.chapterCount} глав • ${audioDur}`;
 
         return `
           <div class="book-card">
@@ -1981,20 +2317,20 @@
               <div>
                 <div class="book-top-meta">КНИГА ${b.roman} • ${b.year} • РОСМЭН</div>
                 <h3 class="book-title" onclick="openBook(${b.id})">${b.title}</h3>
-                <div class="book-audio-tag">🎧 Озвучка: Александр Клюквин (${audioDur})</div>
+                <div class="book-audio-tag">🎧 Александр Клюквин • ${audioDur}</div>
                 <p class="book-desc">${b.description}</p>
               </div>
               <div>
-                <div class="progress-row" style="margin-bottom:8px;">
+                <div class="progress-row" style="margin-bottom:10px;">
                   <div class="progress-track"><div class="progress-fill" style="width:${bPct}%"></div></div>
                   <span class="progress-label">${statusText}</span>
                 </div>
                 <div class="book-actions">
                   <button class="btn-primary" onclick="openBook(${b.id})">
-                    📖 ${bp ? 'Продолжить' : 'Читать'}
+                    ${bp ? 'Продолжить' : 'Читать'}
                   </button>
                   <button class="btn-audio" onclick="openBookAndListen(${b.id}, ${cIdx})">
-                    🎧 Слушать
+                    🎧 Аудио
                   </button>
                   <button class="btn-secondary" onclick="previewBookToc(${b.id})">
                     ☰ Главы (${b.chapterCount})
@@ -2005,6 +2341,10 @@
           </div>
         `;
       }).join('');
+
+      if (state.libraryViewMode && state.libraryViewMode !== 'all') {
+        setLibraryViewMode(state.libraryViewMode);
+      }
     }
 
     async function fetchBookData(bookId) {
@@ -2918,6 +3258,10 @@
                 try {
                   const remote = JSON.parse(val);
                   if (remote && (!state.lastBookId && remote.lastBookId)) {
+                    if (!remote.appleBooksThemeMigrated) {
+                      remote.theme = 'light';
+                      remote.appleBooksThemeMigrated = true;
+                    }
                     state = Object.assign({}, state, remote);
                     applyVisualSettings();
                     updateBookmarksBadge();
