@@ -1117,6 +1117,73 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Sleep Timer Sheet */
+    .sleep-status-box {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sleep-status-box.active {
+      display: flex;
+    }
+    .sleep-status-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .sleep-status-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sleep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sleep-option-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .sleep-option-btn:active { transform: scale(0.97); }
+    .sleep-option-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .sleep-opt-main {
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sleep-opt-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .sleep-custom-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
@@ -1223,6 +1290,7 @@
           </div>
         </div>
         <div class="audio-top-pills">
+          <button class="audio-pill-btn" id="audioSleepBtn" onclick="openSleepTimerSheet()" title="Ночной режим (таймер сна)">🌙 Сон</button>
           <button class="audio-pill-btn" id="audioSyncBtn" onclick="syncTextToAudio(true)" title="Прокрутить текст к текущему моменту озвучки">📍 К тексту</button>
           <button class="audio-pill-btn" id="audioFollowBtn" onclick="toggleAudioFollow()" title="Автоскролл текста за голосом чтеца">👁 Авто</button>
           <button class="audio-pill-btn" id="audioSpeedBtn" onclick="cycleAudioSpeed()" title="Скорость озвучки">1x</button>
@@ -1351,6 +1419,62 @@
     </div>
     <div class="sheet-body">
       <div id="bookmarksList"></div>
+    </div>
+  </div>
+
+  <!-- Sleep Timer Sheet (Ночной режим) -->
+  <div class="sheet" id="sleepSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3 class="sheet-title">🌙 Ночной режим • Таймер сна</h3>
+      <button class="sheet-close" onclick="closeAllSheets()">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sleep-status-box" id="sleepStatusBox">
+        <div>
+          <div class="sleep-status-title" id="sleepStatusTitle">Таймер сна активен</div>
+          <div class="sleep-status-sub" id="sleepStatusSub">Остановка через —</div>
+        </div>
+        <button class="audio-pill-btn" style="padding:7px 11px;font-size:12px;" onclick="cancelSleepTimer(true)">Отключить</button>
+      </div>
+
+      <span class="setting-label">Остановить по главам</span>
+      <div class="sleep-grid">
+        <button class="sleep-option-btn" data-sleep-opt="ch_1" onclick="setSleepChapters(1)">
+          <span class="sleep-opt-main">📖 После этой главы</span>
+          <span class="sleep-opt-sub">Дочитать текущую главу и выключить</span>
+        </button>
+        <button class="sleep-option-btn" data-sleep-opt="ch_2" onclick="setSleepChapters(2)">
+          <span class="sleep-opt-main">📚 После 2 глав</span>
+          <span class="sleep-opt-sub">Текущая + следующая глава</span>
+        </button>
+      </div>
+
+      <span class="setting-label">Остановить по времени (плавное затухание)</span>
+      <div class="sleep-grid">
+        <button class="sleep-option-btn" data-sleep-opt="min_15" onclick="setSleepMinutes(15)">
+          <span class="sleep-opt-main">⏱ 15 минут</span>
+          <span class="sleep-opt-sub">Плавное затухание звука в конце</span>
+        </button>
+        <button class="sleep-option-btn" data-sleep-opt="min_30" onclick="setSleepMinutes(30)">
+          <span class="sleep-opt-main">⏱ 30 минут</span>
+          <span class="sleep-opt-sub">Оптимально перед сном</span>
+        </button>
+        <button class="sleep-option-btn" data-sleep-opt="min_45" onclick="setSleepMinutes(45)">
+          <span class="sleep-opt-main">⏱ 45 минут</span>
+          <span class="sleep-opt-sub">Средняя продолжительность</span>
+        </button>
+        <button class="sleep-option-btn" data-sleep-opt="min_60" onclick="setSleepMinutes(60)">
+          <span class="sleep-opt-main">⏱ 60 минут (1 час)</span>
+          <span class="sleep-opt-sub">Длинная вечерняя сессия</span>
+        </button>
+      </div>
+
+      <span class="setting-label">Своё время (в минутах)</span>
+      <div class="sleep-custom-row">
+        <input type="number" min="1" max="360" class="search-input" id="customSleepMinInput" placeholder="Например: 20" />
+        <button class="chapter-audio-play-btn" onclick="applyCustomSleepMinutes()">Запустить</button>
+      </div>
     </div>
   </div>
 
@@ -1689,6 +1813,13 @@
     let audioFallbackTried = false;
     let lastAudioSaveAt = 0;
     let activeChapterWordWeights = null;
+
+    // Sleep Timer (Ночной режим) State
+    let sleepTimerMode = null; // null | 'time' | 'chapters'
+    let sleepTimerEndAt = 0;   // timestamp in ms when 'time' mode stops
+    let sleepTimerPresetKey = null; // e.g. 'ch_1', 'ch_2', 'min_15', ...
+    let sleepChaptersRemaining = 0; // how many chapter endings until pause
+    let sleepIntervalId = null;
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 
@@ -2143,6 +2274,7 @@
     });
 
     audioEl.addEventListener('play', () => {
+      audioEl.volume = 1.0;
       updateAudioDockUI();
       updateChapterAudioBanner();
     });
@@ -2154,6 +2286,17 @@
 
     audioEl.addEventListener('ended', () => {
       if (!audioBookId) return;
+      if (sleepTimerMode === 'chapters' && sleepChaptersRemaining > 0) {
+        sleepChaptersRemaining -= 1;
+        if (sleepChaptersRemaining <= 0) {
+          cancelSleepTimer(false);
+          updateAudioDockUI();
+          updateChapterAudioBanner();
+          showToast('🌙 Ночной режим: глава завершена, озвучка остановлена');
+          return;
+        }
+        updateSleepTimerUI();
+      }
       const meta = CATALOG.find(b => b.id === audioBookId);
       if (meta && audioChapterIdx + 1 < meta.chapterCount) {
         const nextCh = audioChapterIdx + 1;
@@ -2329,10 +2472,140 @@
     function closeAudioDock() {
       haptic('light');
       audioEl.pause();
+      cancelSleepTimer(false);
       document.getElementById('audioDock').classList.remove('visible');
       document.body.classList.remove('has-audio-dock');
       document.querySelectorAll('.audio-active-para').forEach(el => el.classList.remove('audio-active-para'));
       updateChapterAudioBanner();
+    }
+
+    // ================= SLEEP TIMER (НОЧНОЙ РЕЖИМ) =================
+    function openSleepTimerSheet() {
+      haptic('light');
+      updateSleepTimerUI();
+      openSheet('sleepSheet');
+    }
+
+    function setSleepChapters(count) {
+      haptic('medium');
+      if (sleepIntervalId) {
+        clearInterval(sleepIntervalId);
+        sleepIntervalId = null;
+      }
+      audioEl.volume = 1.0;
+      sleepTimerMode = 'chapters';
+      sleepChaptersRemaining = count;
+      sleepTimerEndAt = 0;
+      sleepTimerPresetKey = 'ch_' + count;
+      updateSleepTimerUI();
+      closeAllSheets();
+      showToast(count === 1 ? '🌙 Остановка после окончания текущей главы' : `🌙 Остановка после ${count} глав`);
+    }
+
+    function setSleepMinutes(mins, customKey = null) {
+      haptic('medium');
+      if (sleepIntervalId) {
+        clearInterval(sleepIntervalId);
+        sleepIntervalId = null;
+      }
+      audioEl.volume = 1.0;
+      sleepTimerMode = 'time';
+      sleepChaptersRemaining = 0;
+      sleepTimerEndAt = Date.now() + mins * 60 * 1000;
+      sleepTimerPresetKey = customKey || ('min_' + mins);
+      sleepIntervalId = setInterval(tickSleepTimer, 1000);
+      updateSleepTimerUI();
+      closeAllSheets();
+      showToast(`🌙 Таймер сна: остановка через ${mins} мин`);
+    }
+
+    function applyCustomSleepMinutes() {
+      const inp = document.getElementById('customSleepMinInput');
+      const val = parseInt(inp.value, 10);
+      if (!val || val < 1 || val > 360) {
+        showToast('Введите время от 1 до 360 минут');
+        return;
+      }
+      inp.value = '';
+      setSleepMinutes(val, 'custom');
+    }
+
+    function cancelSleepTimer(notify = true) {
+      if (sleepIntervalId) {
+        clearInterval(sleepIntervalId);
+        sleepIntervalId = null;
+      }
+      sleepTimerMode = null;
+      sleepTimerEndAt = 0;
+      sleepChaptersRemaining = 0;
+      sleepTimerPresetKey = null;
+      audioEl.volume = 1.0;
+      updateSleepTimerUI();
+      if (notify) {
+        haptic('light');
+        showToast('Таймер сна отключён');
+      }
+    }
+
+    function tickSleepTimer() {
+      if (sleepTimerMode !== 'time') return;
+      const remMs = sleepTimerEndAt - Date.now();
+      if (remMs <= 0) {
+        audioEl.pause();
+        audioEl.volume = 1.0;
+        cancelSleepTimer(false);
+        updateAudioDockUI();
+        updateChapterAudioBanner();
+        showToast('🌙 Ночной режим: время вышло, аудиокнига на паузе');
+        return;
+      }
+      // Smooth volume fade-out during the last 10 seconds
+      if (remMs <= 10000 && !audioEl.paused) {
+        audioEl.volume = Math.max(0.05, remMs / 10000);
+      }
+      updateSleepTimerUI();
+    }
+
+    function updateSleepTimerUI() {
+      const btn = document.getElementById('audioSleepBtn');
+      const box = document.getElementById('sleepStatusBox');
+      const titleEl = document.getElementById('sleepStatusTitle');
+      const subEl = document.getElementById('sleepStatusSub');
+
+      document.querySelectorAll('[data-sleep-opt]').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-sleep-opt') === sleepTimerPresetKey);
+      });
+
+      if (!sleepTimerMode) {
+        if (btn) {
+          btn.classList.remove('active');
+          btn.textContent = '🌙 Сон';
+        }
+        if (box) box.classList.remove('active');
+        return;
+      }
+
+      if (btn) btn.classList.add('active');
+      if (box) box.classList.add('active');
+
+      if (sleepTimerMode === 'chapters') {
+        const lbl = sleepChaptersRemaining === 1 ? '🌙 1 гл.' : `🌙 ${sleepChaptersRemaining} гл.`;
+        if (btn) btn.textContent = lbl;
+        if (titleEl) titleEl.textContent = 'Остановка по окончании главы';
+        if (subEl) {
+          subEl.textContent = sleepChaptersRemaining === 1
+            ? 'Плеер выключится сразу после завершения текущей главы'
+            : `Осталось прослушать глав до остановки: ${sleepChaptersRemaining}`;
+        }
+      } else if (sleepTimerMode === 'time') {
+        const remSec = Math.max(0, Math.ceil((sleepTimerEndAt - Date.now()) / 1000));
+        const mm = Math.floor(remSec / 60);
+        const ss = remSec % 60;
+        const timeStr = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+        if (btn) btn.textContent = `🌙 ${timeStr}`;
+        if (titleEl) titleEl.textContent = 'Таймер сна по времени активен';
+        if (subEl) subEl.textContent = `До плавной остановки осталось: ${timeStr}`;
+      }
     }
 
     function setupMediaSession(meta, trk, chIdx) {
